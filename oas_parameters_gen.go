@@ -236,6 +236,14 @@ type GetAccountNominatorsPoolsParams struct {
 	AccountID string
 }
 
+// GetAccountOmnistonEscrowVaultsParams is parameters of getAccountOmnistonEscrowVaults operation.
+type GetAccountOmnistonEscrowVaultsParams struct {
+	// Account ID.
+	AccountID string
+	Limit     OptInt
+	Offset    OptInt
+}
+
 // GetAccountOmnistonVaultsParams is parameters of getAccountOmnistonVaults operation.
 type GetAccountOmnistonVaultsParams struct {
 	// Account ID.

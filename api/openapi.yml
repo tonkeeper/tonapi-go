@@ -1195,6 +1195,30 @@ paths:
                 $ref: '#/components/schemas/OmnistonVaults'
         'default':
           $ref: '#/components/responses/Error'
+  /v2/accounts/{account_id}/omniston/escrow-vaults:
+    get:
+      description: >-
+        Get the STON.fi escrow vaults the account owns, where the referral fees of Omniston's escrow
+        (RFQ) orders accrue, with the fees accrued in each. A vault is any contract whose getVaultData
+        answers as an escrow vault's does and names the account as its owner, whatever its code or
+        minter, so the vaults of a minter deployed anew are listed as well; check that the minter is
+        STON.fi's and computes the vault's address before paying to withdraw from it.
+      operationId: getAccountOmnistonEscrowVaults
+      tags:
+        - Accounts
+      parameters:
+        - $ref: '#/components/parameters/accountIDParameter'
+        - $ref: '#/components/parameters/limitQuery'
+        - $ref: '#/components/parameters/offsetQuery'
+      responses:
+        '200':
+          description: account's Omniston escrow vaults
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OmnistonVaults'
+        'default':
+          $ref: '#/components/responses/Error'
   /v2/accounts/{account_id}/diff:
     get:
       description: Get account's balance change
