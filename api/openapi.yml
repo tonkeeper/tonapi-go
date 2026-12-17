@@ -10,7 +10,6 @@ servers:
   - url: "https://tonapi.io"
   - url: "https://testnet.tonapi.io"
   - url: "http://localhost:8081"
-
 tags:
   - name: Accounts
     externalDocs:
@@ -86,7 +85,6 @@ tags:
       description: Additional documentation
       url: https://docs.tonconsole.com/tonapi/rest-api/extra-currency
   - name: Purchases
-
 security:
   - bearerAuth: [ ]
   - { }
@@ -103,7 +101,7 @@ paths:
           description: openapi.json
           content:
             application/json:
-              schema: { } # Free-form JSON value
+              schema: {}
         'default':
           $ref: '#/components/responses/Error'
   /v2/openapi.yml:
@@ -192,7 +190,7 @@ paths:
             Content-Disposition:
               schema:
                 type: string
-                example: 'attachment; filename="block.boc"'
+                example: attachment; filename="block.boc"
         'default':
           $ref: '#/components/responses/Error'
   /v2/blockchain/masterchain/{masterchain_seqno}/shards:
@@ -243,8 +241,8 @@ paths:
           required: false
           schema:
             type: integer
-            example: 100
             minimum: 1
+            example: 100
       responses:
         '200':
           description: blockchain transactions
@@ -393,7 +391,7 @@ paths:
       tags:
         - Blockchain
       requestBody:
-        $ref: "#/components/requestBodies/AccountIDs"
+        $ref: '#/components/requestBodies/AccountIDs'
       responses:
         '200':
           description: a list of raw accounts
@@ -413,35 +411,35 @@ paths:
         - $ref: '#/components/parameters/accountIDParameter'
         - name: after_lt
           in: query
-          description: "omit this parameter to get last transactions"
+          description: omit this parameter to get last transactions
           schema:
             type: integer
             format: int64
-            example: 39787624000003
             x-js-format: bigint
+            example: 39787624000003
         - name: before_lt
           in: query
-          description: "omit this parameter to get last transactions"
+          description: omit this parameter to get last transactions
           schema:
             type: integer
             format: int64
-            example: 39787624000003
             x-js-format: bigint
+            example: 39787624000003
         - name: limit
           in: query
           schema:
             type: integer
             format: int32
-            maximum: 1000
             default: 100
-            example: 100
+            maximum: 1000
             minimum: 1
+            example: 100
         - name: sort_order
           in: query
           schema:
             type: string
-            description: "used to sort the result-set in ascending or descending order by lt."
-            default: "desc"
+            description: used to sort the result-set in ascending or descending order by lt.
+            default: desc
             enum:
               - desc
               - asc
@@ -479,7 +477,7 @@ paths:
               - Hex-encoded BOC for slice type (e.g., "b5ee9c72010101010002000000")
             items:
               type: string
-            example: [ "0:9a33970f617bcd71acf2cd28357c067aa31859c02820d8f01d74c88063a8f4d8" ]
+            example: ["0:9a33970f617bcd71acf2cd28357c067aa31859c02820d8f01d74c88063a8f4d8"]
       responses:
         '200':
           description: method execution result
@@ -498,7 +496,7 @@ paths:
         - $ref: '#/components/parameters/accountIDParameter'
         - $ref: '#/components/parameters/methodNameParameter'
       requestBody:
-        $ref: "#/components/requestBodies/ExecGetMethodArgs"
+        $ref: '#/components/requestBodies/ExecGetMethodArgs'
       responses:
         '200':
           description: method execution result
@@ -515,7 +513,7 @@ paths:
       tags:
         - Blockchain
       requestBody:
-        $ref: "#/components/requestBodies/BatchBoc"
+        $ref: '#/components/requestBodies/BatchBoc'
       responses:
         '200':
           description: the message has been sent
@@ -610,22 +608,22 @@ paths:
                   raw_form:
                     type: string
                     format: address
-                    example: "0:6e731f2e28b73539a7f85ac47ca104d5840b229351189977bb6151d36b5e3f5e"
+                    example: 0:6e731f2e28b73539a7f85ac47ca104d5840b229351189977bb6151d36b5e3f5e
                   bounceable:
+                    type: object
                     required:
                       - b64
                       - b64url
-                    type: object
                     properties:
                       b64:
                         type: string
                       b64url:
                         type: string
                   non_bounceable:
+                    type: object
                     required:
                       - b64
                       - b64url
-                    type: object
                     properties:
                       b64:
                         type: string
@@ -635,7 +633,7 @@ paths:
                     type: string
                   test_only:
                     type: boolean
-        default:
+        'default':
           $ref: '#/components/responses/Error'
   /v2/migration/wallets:
     post:
@@ -646,7 +644,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/currenciesQuery'
       requestBody:
-        $ref: "#/components/requestBodies/AccountIDs"
+        $ref: '#/components/requestBodies/AccountIDs'
       responses:
         '200':
           description: migratable value per requested wallet
@@ -676,7 +674,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/MigrationPrepareResponse'
         '409':
-          description: >
+          description: |
             the migration is prepared but not executable as-is — see `error_code`
           content:
             application/json:
@@ -691,9 +689,9 @@ paths:
       tags:
         - Accounts
       parameters:
-        - $ref: "#/components/parameters/currencyQuery"
+        - $ref: '#/components/parameters/currencyQuery'
       requestBody:
-        $ref: "#/components/requestBodies/AccountIDs"
+        $ref: '#/components/requestBodies/AccountIDs'
       responses:
         '200':
           description: a list of accounts
@@ -788,21 +786,21 @@ paths:
         - $ref: '#/components/parameters/accountIDParameter'
         - name: before_lt
           in: query
-          description: "omit this parameter to get last events"
           required: false
+          description: omit this parameter to get last events
           schema:
             type: integer
             format: int64
-            example: 25758317000002
             x-js-format: bigint
+            example: 25758317000002
         - name: limit
           in: query
           required: true
           schema:
             type: integer
-            example: 100
             maximum: 1000
             minimum: 1
+            example: 100
       responses:
         '200':
           description: account jettons history
@@ -825,21 +823,21 @@ paths:
         - $ref: '#/components/parameters/i18n'
         - name: before_lt
           in: query
-          description: "omit this parameter to get last events"
           required: false
+          description: omit this parameter to get last events
           schema:
             type: integer
             format: int64
-            example: 25758317000002
             x-js-format: bigint
+            example: 25758317000002
         - name: limit
           in: query
           required: true
           schema:
             type: integer
-            example: 100
             maximum: 1000
             minimum: 1
+            example: 100
         - name: start_date
           in: query
           required: false
@@ -876,10 +874,10 @@ paths:
         - $ref: '#/components/parameters/collectionQuery'
         - $ref: '#/components/parameters/limitQuery'
         - $ref: '#/components/parameters/offsetQuery'
-        - in: query
-          name: indirect_ownership
+        - name: indirect_ownership
+          in: query
           required: false
-          description: "Selling nft items in TON implemented usually via transfer items to special selling account. This option enables including items which owned not directly."
+          description: Selling nft items in TON implemented usually via transfer items to special selling account. This option enables including items which owned not directly.
           schema:
             type: boolean
             default: false
@@ -903,21 +901,21 @@ paths:
         - $ref: '#/components/parameters/i18n'
         - name: before_lt
           in: query
-          description: "omit this parameter to get last events"
           required: false
+          description: omit this parameter to get last events
           schema:
             type: integer
             format: int64
-            example: 25758317000002
             x-js-format: bigint
+            example: 25758317000002
         - name: limit
           in: query
           required: true
           schema:
             type: integer
-            example: 100
             maximum: 1000
             minimum: 1
+            example: 100
       responses:
         '200':
           description: nft history
@@ -939,37 +937,37 @@ paths:
         - $ref: '#/components/parameters/initiatorQuery'
         - name: subject_only
           in: query
-          description: "filter actions where requested account is not real subject (for example sender or receiver jettons)"
+          required: false
+          description: filter actions where requested account is not real subject (for example sender or receiver jettons)
           schema:
             type: boolean
             default: false
-          required: false
         - name: after_lt
           in: query
-          description: "omit this parameter to get last events"
           required: false
+          description: omit this parameter to get last events
           schema:
             type: integer
             format: int64
-            example: 25758317000002
             x-js-format: bigint
+            example: 25758317000002
         - name: before_lt
           in: query
-          description: "omit this parameter to get last events"
           required: false
+          description: omit this parameter to get last events
           schema:
             type: integer
             format: int64
-            example: 25758317000002
             x-js-format: bigint
+            example: 25758317000002
         - name: limit
           in: query
           required: true
           schema:
             type: integer
-            example: 20
             maximum: 100
             minimum: 1
+            example: 20
         - name: start_date
           in: query
           required: false
@@ -990,8 +988,8 @@ paths:
           in: query
           schema:
             type: string
-            description: "used to sort the result-set in ascending or descending order by lt."
-            default: "desc"
+            description: used to sort the result-set in ascending or descending order by lt.
+            default: desc
             enum:
               - desc
               - asc
@@ -1016,11 +1014,11 @@ paths:
         - $ref: '#/components/parameters/i18n'
         - name: subject_only
           in: query
-          description: "filter actions where requested account is not real subject (for example sender or receiver jettons)"
+          required: false
+          description: filter actions where requested account is not real subject (for example sender or receiver jettons)
           schema:
             type: boolean
             default: false
-          required: false
       responses:
         '200':
           description: account's event
@@ -1040,21 +1038,21 @@ paths:
         - $ref: '#/components/parameters/accountIDParameter'
         - name: before_lt
           in: query
-          description: "omit this parameter to get last events"
           required: false
+          description: omit this parameter to get last events
           schema:
             type: integer
             format: int64
-            example: 25758317000002
             x-js-format: bigint
+            example: 25758317000002
         - name: limit
           in: query
           schema:
             type: integer
-            maximum: 1000
             default: 100
-            example: 100
+            maximum: 1000
             minimum: 1
+            example: 100
       responses:
         '200':
           description: account's traces
@@ -1155,7 +1153,7 @@ paths:
                 properties:
                   public_key:
                     type: string
-                    example: "NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE2ODQ3..."
+                    example: NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE2ODQ3...
         'default':
           $ref: '#/components/responses/Error'
   /v2/accounts/{account_id}/multisigs:
@@ -1175,7 +1173,6 @@ paths:
                 $ref: '#/components/schemas/Multisigs'
         'default':
           $ref: '#/components/responses/Error'
-  
   /v2/accounts/{account_id}/omniston/vaults:
     get:
       description: Get the Omniston referral fee vaults the account owns, with the fees accrued in each.
@@ -1259,7 +1256,6 @@ paths:
                     example: 1000000000
         'default':
           $ref: '#/components/responses/Error'
-  
   /v2/accounts/{account_id}/defi/assets:
     get:
       description: |
@@ -1278,7 +1274,6 @@ paths:
                 $ref: '#/components/schemas/DefiAssets'
         'default':
           $ref: '#/components/responses/Error'
-
   /v2/accounts/{account_id}/extra-currency/{id}/history:
     get:
       description: Get the transfer history of extra currencies for an account.
@@ -1291,21 +1286,21 @@ paths:
         - $ref: '#/components/parameters/i18n'
         - name: before_lt
           in: query
-          description: "omit this parameter to get last events"
           required: false
+          description: omit this parameter to get last events
           schema:
             type: integer
             format: int64
-            example: 25758317000002
             x-js-format: bigint
+            example: 25758317000002
         - name: limit
           in: query
           required: true
           schema:
             type: integer
-            example: 100
             maximum: 1000
             minimum: 1
+            example: 100
         - name: start_date
           in: query
           required: false
@@ -1331,7 +1326,6 @@ paths:
                 $ref: '#/components/schemas/AccountEvents'
         'default':
           $ref: '#/components/responses/Error'
-  
   /v2/dns/{domain_name}:
     get:
       description: Get full information about domain name
@@ -1359,10 +1353,10 @@ paths:
         - $ref: '#/components/parameters/domainNameParameter'
         - name: filter
           in: query
+          required: false
           schema:
             type: boolean
             default: false
-          required: false
       responses:
         '200':
           description: dns record
@@ -1406,7 +1400,6 @@ paths:
                 $ref: '#/components/schemas/Auctions'
         'default':
           $ref: '#/components/responses/Error'
-
   /v2/nfts/collections:
     get:
       description: Get NFT collections
@@ -1419,18 +1412,18 @@ paths:
           schema:
             type: integer
             format: int32
-            maximum: 1000
             default: 100
-            example: 15
+            maximum: 1000
             minimum: 1
+            example: 15
         - name: offset
           in: query
           schema:
             type: integer
             format: int32
             default: 0
-            example: 10
             minimum: 0
+            example: 10
       responses:
         '200':
           description: nft collections
@@ -1464,7 +1457,7 @@ paths:
       tags:
         - NFT
       requestBody:
-        $ref: "#/components/requestBodies/AccountIDs"
+        $ref: '#/components/requestBodies/AccountIDs'
       responses:
         '200':
           description: nft collections
@@ -1500,7 +1493,7 @@ paths:
       tags:
         - NFT
       requestBody:
-        $ref: "#/components/requestBodies/AccountIDs"
+        $ref: '#/components/requestBodies/AccountIDs'
       responses:
         '200':
           description: nft items
@@ -1539,21 +1532,21 @@ paths:
         - $ref: '#/components/parameters/i18n'
         - name: before_lt
           in: query
-          description: "omit this parameter to get last events"
           required: false
+          description: omit this parameter to get last events
           schema:
             type: integer
             format: int64
-            example: 25758317000002
             x-js-format: bigint
+            example: 25758317000002
         - name: limit
           in: query
           required: true
           schema:
             type: integer
-            example: 100
             maximum: 1000
             minimum: 1
+            example: 100
         - name: start_date
           in: query
           required: false
@@ -1596,7 +1589,6 @@ paths:
                 $ref: '#/components/schemas/Trace'
         'default':
           $ref: '#/components/responses/Error'
-
   /v2/events/{event_id}:
     get:
       description: Get an event either by event ID or a hash of any transaction in a trace. An event is built on top of a trace which is a series of transactions caused by one inbound message. TonAPI looks for known patterns inside the trace and splits the trace into actions, where a single action represents a meaningful high-level operation like a Jetton Transfer or an NFT Purchase. Actions are expected to be shown to users. It is advised not to build any logic on top of actions because actions can be changed at any time.
@@ -1615,7 +1607,6 @@ paths:
                 $ref: '#/components/schemas/Event'
         'default':
           $ref: '#/components/responses/Error'
-
   /v2/jettons:
     get:
       description: Get a list of all indexed jetton masters in the blockchain.
@@ -1628,26 +1619,22 @@ paths:
           schema:
             type: integer
             format: int32
-            maximum: 1000
             default: 100
-            example: 15
+            maximum: 1000
             minimum: 1
+            example: 15
         - name: offset
           in: query
-          description: >-
-            Deprecated: pagination is based on a daily snapshot, so some new jettons may not appear yet.
-            Use `last_account_id` for real-time pagination instead.
+          description: 'Deprecated: pagination is based on a daily snapshot, so some new jettons may not appear yet. Use `last_account_id` for real-time pagination instead.'
           schema:
             type: integer
             format: int32
             default: 0
-            example: 10
             minimum: 0
+            example: 10
         - name: last_account_id
           in: query
-          description: >-
-            Cursor for pagination, always resolved live. Pass the `metadata.address` of the last jetton master
-            from the previous page to get the next page. Preferred over `offset`.
+          description: Cursor for pagination, always resolved live. Pass the `metadata.address` of the last jetton master from the previous page to get the next page. Preferred over `offset`.
           schema:
             type: string
             format: address
@@ -1685,7 +1672,7 @@ paths:
       tags:
         - Jettons
       requestBody:
-        $ref: "#/components/requestBodies/AccountIDs"
+        $ref: '#/components/requestBodies/AccountIDs'
       responses:
         '200':
           description: a list of jettons
@@ -1704,28 +1691,28 @@ paths:
       parameters:
         - $ref: '#/components/parameters/accountIDParameter'
         - $ref: '#/components/parameters/limitQuery'
-        - in: query
-          name: offset
-          description: "used only with sort_by=balance; has limit of 9000 rows"
+        - name: offset
+          in: query
           required: false
+          description: used only with sort_by=balance; has limit of 9000 rows
           schema:
             type: integer
             default: 0
             minimum: 0
-        - in: query
-          name: sort_by
+        - name: sort_by
+          in: query
           required: false
           schema:
             type: string
-            description: "address allows unlimited pagination via last_account_id cursor, balance sorting allow getting top holders"
-            default: "balance"
+            description: address allows unlimited pagination via last_account_id cursor, balance sorting allow getting top holders
+            default: balance
             enum:
               - balance
               - address
-        - in: query
-          name: last_account_id
-          description: "used only with sort_by=address: the account_id of the last holder from the previous page, to fetch the next page after it"
+        - name: last_account_id
+          in: query
           required: false
+          description: 'used only with sort_by=address: the account_id of the last holder from the previous page, to fetch the next page after it'
           schema:
             type: string
             format: address
@@ -1759,7 +1746,7 @@ paths:
           $ref: '#/components/responses/Error'
   /v2/events/{event_id}/jettons:
     get:
-      description: "Get only jetton transfers in the event"
+      description: Get only jetton transfers in the event
       operationId: getJettonsEvents
       tags:
         - Jettons
@@ -1786,21 +1773,21 @@ paths:
         - $ref: '#/components/parameters/jettonIDParameter'
         - name: before_lt
           in: query
-          description: "omit this parameter to get last events"
           required: false
+          description: omit this parameter to get last events
           schema:
             type: integer
             format: int64
-            example: 25758317000002
             x-js-format: bigint
+            example: 25758317000002
         - name: limit
           in: query
           required: true
           schema:
             type: integer
-            example: 100
             maximum: 1000
             minimum: 1
+            example: 100
         - name: start_date
           in: query
           required: false
@@ -1826,7 +1813,6 @@ paths:
                 $ref: '#/components/schemas/JettonOperations'
         'default':
           $ref: '#/components/responses/Error'
-  
   /v2/extra-currency/{id}:
     get:
       description: Get extra currency info by id
@@ -1844,7 +1830,6 @@ paths:
                 $ref: '#/components/schemas/EcPreview'
         'default':
           $ref: '#/components/responses/Error'
-
   /v2/staking/nominator/{account_id}/pools:
     get:
       description: All pools where account participates
@@ -1898,13 +1883,13 @@ paths:
         - $ref: '#/components/parameters/accountIDParameter'
         - name: before_lt
           in: query
-          description: "omit this parameter to get last log entries"
           required: false
+          description: omit this parameter to get last log entries
           schema:
             type: integer
             format: int64
-            example: 25758317000002
             x-js-format: bigint
+            example: 25758317000002
         - name: limit
           in: query
           required: false
@@ -1938,18 +1923,18 @@ paths:
       tags:
         - Staking
       parameters:
-        - in: query
-          name: available_for
+        - name: available_for
+          in: query
           required: false
           description: account ID
           schema:
             type: string
             format: address
             example: 0:97264395BD65A255A429B11326C84128B7D70FFED7949ABAE3036D506BA38621
-        - in: query
-          name: include_unverified
+        - name: include_unverified
+          in: query
           required: false
-          description: "return also pools not from white list - just compatible by interfaces (maybe dangerous!)"
+          description: return also pools not from white list - just compatible by interfaces (maybe dangerous!)
           schema:
             type: boolean
             example: false
@@ -1975,7 +1960,6 @@ paths:
                       $ref: '#/components/schemas/PoolImplementation'
         'default':
           $ref: '#/components/responses/Error'
-
   /v2/storage/providers:
     get:
       description: Get TON storage providers deployed to the blockchain.
@@ -1998,7 +1982,6 @@ paths:
                       $ref: '#/components/schemas/StorageProvider'
         'default':
           $ref: '#/components/responses/Error'
-  
   /v2/rates:
     get:
       description: Get the token price in the chosen currency for display only. Don’t use this for financial transactions.
@@ -2006,10 +1989,10 @@ paths:
       tags:
         - Rates
       parameters:
-        - in: query
-          name: tokens
-          description: accept gram and jetton master addresses, separated by commas
+        - name: tokens
+          in: query
           required: true
+          description: accept gram and jetton master addresses, separated by commas
           explode: false
           schema:
             type: array
@@ -2017,18 +2000,18 @@ paths:
             items:
               type: string
               format: address
-            example: [ "gram" ]
-        - in: query
-          name: currencies
-          description: accept gram and all possible fiat currencies, separated by commas
+            example: ["gram"]
+        - name: currencies
+          in: query
           required: true
+          description: accept gram and all possible fiat currencies, separated by commas
           explode: false
           schema:
             type: array
             maxItems: 50
             items:
               type: string
-            example: [ "gram","usd","rub" ]
+            example: ["gram", "usd", "rub"]
       responses:
         '200':
           description: tokens rates
@@ -2052,15 +2035,15 @@ paths:
       tags:
         - Rates
       parameters:
-        - in: query
-          name: token
-          description: accept jetton master address
+        - name: token
+          in: query
           required: true
+          description: accept jetton master address
           schema:
             type: string
             format: address
-        - in: query
-          name: currency
+        - name: currency
+          in: query
           required: false
           schema:
             type: string
@@ -2087,9 +2070,9 @@ paths:
           schema:
             type: integer
             format: int
+            default: 200
             maximum: 200
             minimum: 0
-            default: 200
       responses:
         '200':
           description: token chart
@@ -2126,7 +2109,6 @@ paths:
                       $ref: '#/components/schemas/MarketTonRates'
         'default':
           $ref: '#/components/responses/Error'
-  
   /v2/tonconnect/payload:
     get:
       description: Get a payload for further token receipt
@@ -2145,7 +2127,7 @@ paths:
                 properties:
                   payload:
                     type: string
-                    example: "84jHVNLQmZsAAAAAZB0Zryi2wqVJI-KaKNXOvCijEi46YyYzkaSHyJrMPBMOkVZa"
+                    example: 84jHVNLQmZsAAAAAZB0Zryi2wqVJI-KaKNXOvCijEi46YyYzkaSHyJrMPBMOkVZa
         'default':
           $ref: '#/components/responses/Error'
   /v2/tonconnect/stateinit:
@@ -2155,7 +2137,7 @@ paths:
       tags:
         - Connect
       requestBody:
-        $ref: "#/components/requestBodies/TonConnectStateInit"
+        $ref: '#/components/requestBodies/TonConnectStateInit'
       responses:
         '200':
           description: account info
@@ -2172,7 +2154,7 @@ paths:
       tags:
         - Wallet
       requestBody:
-        $ref: "#/components/requestBodies/TonConnectProof"
+        $ref: '#/components/requestBodies/TonConnectProof'
       responses:
         '200':
           description: auth token
@@ -2185,7 +2167,7 @@ paths:
                 properties:
                   token:
                     type: string
-                    example: "NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE2ODQ3..."
+                    example: NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE2ODQ3...
         'default':
           $ref: '#/components/responses/Error'
   /v2/wallet/{account_id}/seqno:
@@ -2230,7 +2212,7 @@ paths:
         - Gasless
       responses:
         '200':
-          description: "gasless config"
+          description: gasless config
           content:
             application/json:
               schema:
@@ -2241,6 +2223,8 @@ paths:
     post:
       description: Estimates the cost of the given messages and returns a payload to sign
       operationId: gaslessEstimate
+      tags:
+        - Gasless
       parameters:
         - $ref: '#/components/parameters/i18n'
         - name: master_id
@@ -2251,13 +2235,11 @@ paths:
             type: string
             format: address
             example: 0:97264395BD65A255A429B11326C84128B7D70FFED7949ABAE3036D506BA38621
-      tags:
-        - Gasless
       requestBody:
-        $ref: "#/components/requestBodies/InternalMessages"
+        $ref: '#/components/requestBodies/InternalMessages'
       responses:
         '200':
-          description: "payload to sign"
+          description: payload to sign
           content:
             application/json:
               schema:
@@ -2271,7 +2253,7 @@ paths:
       tags:
         - Gasless
       requestBody:
-        $ref: "#/components/requestBodies/GaslessSend"
+        $ref: '#/components/requestBodies/GaslessSend'
       responses:
         '200':
           description: the message has been sent
@@ -2315,7 +2297,6 @@ paths:
                 $ref: '#/components/schemas/WalletsByPublicKeys'
         'default':
           $ref: '#/components/responses/Error'
-
   /v2/liteserver/get_masterchain_info:
     get:
       description: Get raw masterchain info
@@ -2518,7 +2499,7 @@ paths:
       tags:
         - Lite Server
       requestBody:
-        $ref: "#/components/requestBodies/LiteServerSendMessageRequest"
+        $ref: '#/components/requestBodies/LiteServerSendMessageRequest'
       responses:
         '200':
           description: code
@@ -2954,7 +2935,6 @@ paths:
                           format: uint32
         'default':
           $ref: '#/components/responses/Error'
-
   /v2/multisig/{account_id}:
     get:
       description: Get multisig account info
@@ -2972,7 +2952,6 @@ paths:
                 $ref: '#/components/schemas/Multisig'
         'default':
           $ref: '#/components/responses/Error'
-
   /v2/multisig/order/{account_id}:
     get:
       description: Get multisig order
@@ -2990,7 +2969,6 @@ paths:
                 $ref: '#/components/schemas/MultisigOrder'
         'default':
           $ref: '#/components/responses/Error'
-
   /v2/message/decode:
     post:
       description: Decode a given message. Only external incoming messages can be decoded currently.
@@ -2998,7 +2976,7 @@ paths:
       tags:
         - Emulation
       requestBody:
-        $ref: "#/components/requestBodies/Boc"
+        $ref: '#/components/requestBodies/Boc'
       responses:
         '200':
           description: decoded message
@@ -3023,7 +3001,7 @@ paths:
           schema:
             type: boolean
       requestBody:
-        $ref: "#/components/requestBodies/Boc"
+        $ref: '#/components/requestBodies/Boc'
       responses:
         '200':
           description: emulated event
@@ -3047,7 +3025,7 @@ paths:
           schema:
             type: boolean
       requestBody:
-        $ref: "#/components/requestBodies/Boc"
+        $ref: '#/components/requestBodies/Boc'
       responses:
         '200':
           description: emulated trace
@@ -3068,7 +3046,7 @@ paths:
         - $ref: '#/components/parameters/i18n'
         - $ref: '#/components/parameters/currencyQuery'
       requestBody:
-        $ref: "#/components/requestBodies/EmulationBoc"
+        $ref: '#/components/requestBodies/EmulationBoc'
       responses:
         '200':
           description: Emulated wallet message consequences
@@ -3094,7 +3072,7 @@ paths:
           schema:
             type: boolean
       requestBody:
-        $ref: "#/components/requestBodies/Boc"
+        $ref: '#/components/requestBodies/Boc'
       responses:
         '200':
           description: emulated message to account
@@ -3114,22 +3092,22 @@ paths:
         - $ref: '#/components/parameters/accountIDParameter'
         - name: before_lt
           in: query
-          description: "omit this parameter to get last invoices"
           required: false
+          description: omit this parameter to get last invoices
           schema:
             type: integer
             format: int64
-            example: 25758317000002
             x-js-format: bigint
+            example: 25758317000002
         - name: limit
           in: query
           required: false
           schema:
             type: integer
             default: 100
-            example: 100
             maximum: 1000
             minimum: 1
+            example: 100
       responses:
         '200':
           description: account purchase history
@@ -3141,40 +3119,34 @@ paths:
           $ref: '#/components/responses/Error'
   /v2/rewards/validators:
     get:
+      description: |
+        Returns all current validators with stakes, rewards, pool addresses, and (optionally) nominator breakdowns.
       operationId: getValidators
       tags:
         - Rewards
       summary: Get all current validators
-      description: >
-        Returns all current validators with stakes, rewards, pool addresses,
-        and (optionally) nominator breakdowns.
       parameters:
         - name: seqno
           in: query
-          description: >
-            Masterchain block seqno. Defaults to latest.
-            Mutually exclusive with `unixtime`.
           required: false
+          description: |
+            Masterchain block seqno. Defaults to latest. Mutually exclusive with `unixtime`.
           schema:
             type: integer
             format: uint32
         - name: unixtime
           in: query
-          description: >
-            Unix timestamp (seconds). Looks up the masterchain block at this
-            time and uses it as the anchor. Mutually exclusive with `seqno`.
           required: false
+          description: |
+            Unix timestamp (seconds). Looks up the masterchain block at this time and uses it as the anchor. Mutually exclusive with `seqno`.
           schema:
             type: integer
             format: uint32
         - name: shallow
           in: query
-          description: >
-            Set to `1` to return only basic validator info (rank, pubkey,
-            effective_stake, weight, reward, pool). Skips pool type detection,
-            owner/validator addresses, nominator data, and returned-stake
-            lookup — significantly faster.
           required: false
+          description: |
+            Set to `1` to return only basic validator info (rank, pubkey, effective_stake, weight, reward, pool). Skips pool type detection, owner/validator addresses, nominator data, and returned-stake lookup — significantly faster.
           schema:
             type: boolean
             default: false
@@ -3184,45 +3156,39 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ValidatorsResponse"
+                $ref: '#/components/schemas/ValidatorsResponse'
         'default':
           $ref: '#/components/responses/Error'
   /v2/rewards/validation-rounds:
     get:
+      description: |
+        Returns past and current validation rounds with boundaries, stakes, and bonuses. Always uses the latest masterchain block.
       operationId: getValidationRounds
       tags:
         - Rewards
       summary: Get validation round metadata
-      description: >
-        Returns past and current validation rounds with boundaries, stakes,
-        and bonuses. Always uses the latest masterchain block.
       parameters:
         - name: election_id
           in: query
-          description: >
-            Return the single round matching this election ID.
-            Mutually exclusive with `block` and `unixtime`.
           required: false
+          description: |
+            Return the single round matching this election ID. Mutually exclusive with `block` and `unixtime`.
           schema:
             type: integer
             format: int64
         - name: block
           in: query
-          description: >
-            Find the round containing this masterchain block seqno and return
-            it plus up to `limit-1` older rounds. Mutually exclusive with
-            `election_id` and `unixtime`.
           required: false
+          description: |
+            Find the round containing this masterchain block seqno and return it plus up to `limit-1` older rounds. Mutually exclusive with `election_id` and `unixtime`.
           schema:
             type: integer
             format: uint32
         - name: unixtime
           in: query
-          description: >
-            Unix timestamp (seconds). Looks up the masterchain block at this
-            time and uses it as the anchor. Mutually exclusive with
-            `election_id` and `block`.
           required: false
+          description: |
+            Unix timestamp (seconds). Looks up the masterchain block at this time and uses it as the anchor. Mutually exclusive with `election_id` and `block`.
           schema:
             type: integer
             format: uint32
@@ -3232,54 +3198,47 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ValidationRoundsResponse"
+                $ref: '#/components/schemas/ValidationRoundsResponse'
         'default':
           $ref: '#/components/responses/Error'
   /v2/rewards/round-rewards:
     get:
+      description: |
+        Computes per-validator and per-nominator reward distribution for a finished validation round using the elector's bonuses value.
       operationId: getRoundRewards
       tags:
         - Rewards
       summary: Get per-validator reward distribution for a finished round
-      description: >
-        Computes per-validator and per-nominator reward distribution for a
-        finished validation round using the elector's bonuses value.
       parameters:
         - name: election_id
           in: query
-          description: >
-            Election ID of the finished round. Mutually exclusive with `block` and `unixtime`.
           required: false
+          description: |
+            Election ID of the finished round. Mutually exclusive with `block` and `unixtime`.
           schema:
             type: integer
             format: int64
         - name: block
           in: query
-          description: >
-            Masterchain block seqno within the finished round.
-            Mutually exclusive with `election_id` and `unixtime`.
           required: false
+          description: |
+            Masterchain block seqno within the finished round. Mutually exclusive with `election_id` and `unixtime`.
           schema:
             type: integer
             format: uint32
         - name: unixtime
           in: query
-          description: >
-            Unix timestamp (seconds). Looks up the masterchain block at this
-            time and uses it as the anchor. Mutually exclusive with
-            `election_id` and `block`.
           required: false
+          description: |
+            Unix timestamp (seconds). Looks up the masterchain block at this time and uses it as the anchor. Mutually exclusive with `election_id` and `block`.
           schema:
             type: integer
             format: uint32
         - name: shallow
           in: query
-          description: >
-            Set to `1` to return only basic validator info (rank, pubkey,
-            effective_stake, weight, reward, pool). Skips pool type detection,
-            owner/validator addresses, nominator data, and returned-stake
-            lookup — significantly faster.
           required: false
+          description: |
+            Set to `1` to return only basic validator info (rank, pubkey, effective_stake, weight, reward, pool). Skips pool type detection, owner/validator addresses, nominator data, and returned-stake lookup — significantly faster.
           schema:
             type: boolean
             default: false
@@ -3289,16 +3248,16 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/RoundRewardsResponse"
+                $ref: '#/components/schemas/RoundRewardsResponse'
         'default':
           $ref: '#/components/responses/Error'
   /v2/rewards/stats:
     get:
+      description: Returns time series of APY and total stake from past validation rounds.
       operationId: getRewardsStats
       tags:
         - Rewards
       summary: Get historical APY and stake statistics
-      description: Returns time series of APY and total stake from past validation rounds.
       responses:
         '200':
           description: APY and stake statistics
@@ -3310,11 +3269,11 @@ paths:
           $ref: '#/components/responses/Error'
   /v2/rewards/apy:
     get:
+      description: Returns the current TON blockchain APY as a percent based on the latest completed validation round.
       operationId: getRewardsApy
       tags:
         - Rewards
       summary: Get current TON blockchain APY
-      description: Returns the current TON blockchain APY as a percent based on the latest completed validation round.
       responses:
         '200':
           description: current TON blockchain APY as a percent
@@ -3336,7 +3295,7 @@ components:
       in: path
       name: masterchain_seqno
       required: true
-      description: "masterchain block seqno"
+      description: masterchain block seqno
       schema:
         type: integer
         format: int32
@@ -3353,7 +3312,7 @@ components:
       in: path
       name: block_id
       required: true
-      description: "block ID: (workchain,shard,seqno,root_hash,file_hash)"
+      description: 'block ID: (workchain,shard,seqno,root_hash,file_hash)'
       schema:
         type: string
         example: (-1,8000000000000000,4234234,3E575DAB1D25...90D8,47192E5C46C...BB29)
@@ -3423,7 +3382,7 @@ components:
       in: path
       name: trace_id
       required: true
-      description: "trace ID or transaction hash in hex (without 0x) or base64url format"
+      description: trace ID or transaction hash in hex (without 0x) or base64url format
       schema:
         type: string
         example: 97264395BD65A255A429B11326C84128B7D70FFED7949ABAE3036D506BA38621
@@ -3431,7 +3390,7 @@ components:
       in: path
       name: event_id
       required: true
-      description: "event ID or transaction hash in hex (without 0x) or base64url format"
+      description: event ID or transaction hash in hex (without 0x) or base64url format
       schema:
         type: string
         example: 97264395BD65A255A429B11326C84128B7D70FFED7949ABAE3036D506BA38621
@@ -3439,11 +3398,11 @@ components:
       in: path
       name: id
       required: true
-      description: "extra currency id"
+      description: extra currency id
       schema:
         type: integer
-        example: 239
         format: int32
+        example: 239
     publicKeyParameter:
       in: path
       name: public_key
@@ -3455,18 +3414,18 @@ components:
       in: path
       name: hash
       required: true
-      description: "hash in hex (without 0x) format"
+      description: hash in hex (without 0x) format
       schema:
         type: string
-        example: "131D0C65055F04E9C19D687B51BC70F952FD9CA6F02C2801D3B89964A779DF85"
+        example: 131D0C65055F04E9C19D687B51BC70F952FD9CA6F02C2801D3B89964A779DF85
     i18n:
       in: header
       name: Accept-Language
       required: false
       schema:
         type: string
-        example: "ru-RU,ru;q=0.5"
-        default: "en"
+        default: en
+        example: ru-RU,ru;q=0.5
     limitQuery:
       in: query
       name: limit
@@ -3496,25 +3455,25 @@ components:
       in: query
       name: period
       required: false
-      description: "number of days before expiration"
+      description: number of days before expiration
       schema:
         type: integer
-        minimum: 1
         maximum: 3660
+        minimum: 1
     collectionQuery:
       in: query
       name: collection
       required: false
-      description: "nft collection"
+      description: nft collection
       schema:
         type: string
         format: address
-        example: "0:06d811f426598591b32b2c49f29f66c821368e4acb1de16762b04e0174532465"
+        example: 0:06d811f426598591b32b2c49f29f66c821368e4acb1de16762b04e0174532465
     modeQuery:
       in: query
       name: mode
       required: true
-      description: "mode"
+      description: mode
       schema:
         type: integer
         format: int32
@@ -3523,7 +3482,7 @@ components:
       in: query
       name: count
       required: true
-      description: "count"
+      description: count
       schema:
         type: integer
         format: int32
@@ -3532,7 +3491,7 @@ components:
       in: query
       name: known_block
       required: true
-      description: "known block: (workchain,shard,seqno,root_hash,file_hash)"
+      description: 'known block: (workchain,shard,seqno,root_hash,file_hash)'
       schema:
         type: string
         example: (-1,8000000000000000,4234234,3E575DAB1D25...90D8,47192E5C46C...BB29)
@@ -3540,7 +3499,7 @@ components:
       in: query
       name: target_block
       required: false
-      description: "target block: (workchain,shard,seqno,root_hash,file_hash)"
+      description: 'target block: (workchain,shard,seqno,root_hash,file_hash)'
       schema:
         type: string
         example: (-1,8000000000000000,4234234,3E575DAB1D25...90D8,47192E5C46C...BB29)
@@ -3548,7 +3507,7 @@ components:
       in: query
       name: lt
       required: true
-      description: "lt"
+      description: lt
       schema:
         type: integer
         format: int64
@@ -3556,7 +3515,7 @@ components:
     ltQuery:
       in: query
       name: lt
-      description: "lt"
+      description: lt
       schema:
         type: integer
         format: int64
@@ -3565,15 +3524,15 @@ components:
       in: query
       name: hash
       required: true
-      description: "hash"
+      description: hash
       schema:
         type: string
-        example: "131D0C65055F04E9C19D687B51BC70F952FD9CA6F02C2801D3B89964A779DF85"
+        example: 131D0C65055F04E9C19D687B51BC70F952FD9CA6F02C2801D3B89964A779DF85
     workchainQuery:
       in: query
       name: workchain
       required: true
-      description: "workchain"
+      description: workchain
       schema:
         type: integer
         format: int32
@@ -3582,7 +3541,7 @@ components:
       in: query
       name: shard
       required: true
-      description: "shard"
+      description: shard
       schema:
         type: integer
         format: int64
@@ -3591,7 +3550,7 @@ components:
       in: query
       name: exact
       required: true
-      description: "exact"
+      description: exact
       schema:
         type: boolean
         example: false
@@ -3616,32 +3575,32 @@ components:
     currenciesQuery:
       in: query
       name: currencies
-      description: accept gram and all possible fiat currencies, separated by commas
       required: false
+      description: accept gram and all possible fiat currencies, separated by commas
       explode: false
       schema:
         type: array
         items:
           type: string
-        example: [ "gram", "usd", "rub" ]
+        example: ["gram", "usd", "rub"]
     supportedExtensions:
       in: query
       name: supported_extensions
-      description: "comma separated list supported extensions"
-      explode: false
       required: false
+      description: comma separated list supported extensions
+      explode: false
       schema:
         type: array
         items:
           type: string
-        example: [ "custom_payload", "defi" ]
+        example: ["custom_payload", "defi"]
     currencyQuery:
       in: query
       name: currency
       required: false
       schema:
         type: string
-        example: "usd"
+        example: usd
     fromQuery:
       in: query
       name: from
@@ -3656,7 +3615,6 @@ components:
       schema:
         type: integer
         format: int64
-
   requestBodies:
     MethodParameters:
       description: input parameters for contract get method
@@ -3701,11 +3659,8 @@ components:
               address_override:
                 type: string
                 format: address
-                description: >-
-                  Override the destination wallet address extracted from the BoC.
-                  Useful when the BoC was signed with a throwaway key and the real
-                  wallet address must be emulated against.
-                example: "0:97146a46acc2654y27947f14c4a4b14273e954f78bc017790b41208b0043200b"
+                description: Override the destination wallet address extracted from the BoC. Useful when the BoC was signed with a throwaway key and the real wallet address must be emulated against.
+                example: 0:97146a46acc2654y27947f14c4a4b14273e954f78bc017790b41208b0043200b
               params:
                 type: array
                 description: additional per account configuration
@@ -3717,12 +3672,12 @@ components:
                     address:
                       type: string
                       format: address
-                      example: "0:97146a46acc2654y27947f14c4a4b14273e954f78bc017790b41208b0043200b"
+                      example: 0:97146a46acc2654y27947f14c4a4b14273e954f78bc017790b41208b0043200b
                     balance:
                       type: integer
                       format: int64
-                      example: 10000000000
                       x-js-format: bigint
+                      example: 10000000000
     InternalMessages:
       description: bag-of-cells serialized to hex
       required: true
@@ -3731,14 +3686,14 @@ components:
           schema:
             type: object
             required:
-              - messages
               - wallet_address
               - wallet_public_key
+              - messages
             properties:
               throw_error_if_not_enough_jettons:
                 type: boolean
-                default: false
                 description: TONAPI verifies that the account has enough jettons to pay the commission and make a transfer.
+                default: false
               return_emulation:
                 type: boolean
                 default: false
@@ -3815,8 +3770,19 @@ components:
                 items:
                   type: string
                   example: d8519b83d5b04b17a706ef6d04f3566422be47c2b676b0823235d67b1ef4b1b2
+              proofs:
+                type: object
+                description: |
+                  Proofs that the client installation sending header `F` holds the private keys: a hex-encoded public key from `public_keys` mapped to the hex-encoded ed25519 signature of
+
+                      LP("tonapi.pubkey.binding.v1") ‖ LP(F) ‖ LP(public key)
+
+                  where LP(x) is the length of x in one byte followed by x, and the public key is its 32 raw bytes. A proof never fails the request: one that does not verify, or comes without header `F`, is ignored.
+                additionalProperties:
+                  type: string
+                  example: 38ef9919ef52c302b551ce3e348492e8ef8edcc311c348b7e0d42d94377d4486a2715b1b4509e0d3a82270d4dc1626ccb764e9d0a78873c6adba726573d17e0d
     TonConnectProof:
-      description: "Data that is expected from TON Connect"
+      description: Data that is expected from TON Connect
       required: true
       content:
         application/json:
@@ -3829,7 +3795,7 @@ components:
               address:
                 type: string
                 format: address
-                example: "0:97146a46acc2654y27947f14c4a4b14273e954f78bc017790b41208b0043200b"
+                example: 0:97146a46acc2654y27947f14c4a4b14273e954f78bc017790b41208b0043200b
               proof:
                 type: object
                 required:
@@ -3856,12 +3822,12 @@ components:
                     type: string
                   payload:
                     type: string
-                    example: "84jHVNLQmZsAAAAAZB0Zryi2wqVJI-KaKNXOvCijEi46YyYzkaSHyJrMPBMOkVZa"
+                    example: 84jHVNLQmZsAAAAAZB0Zryi2wqVJI-KaKNXOvCijEi46YyYzkaSHyJrMPBMOkVZa
                   state_init:
                     type: string
                     format: cell-base64
     TonConnectStateInit:
-      description: "Data that is expected"
+      description: Data that is expected
       required: true
       content:
         application/json:
@@ -3874,7 +3840,7 @@ components:
                 type: string
                 format: cell-base64
     LiteServerSendMessageRequest:
-      description: "Data that is expected"
+      description: Data that is expected
       required: true
       content:
         application/json:
@@ -3887,10 +3853,8 @@ components:
                 type: string
                 format: cell-base64
     ExecGetMethodArgs:
-      description: >
-        Request body for executing a GET method on a blockchain account via POST.
-        This format allows passing arguments in the request body instead of query parameters,
-        which is especially useful for large or complex input data.
+      description: |
+        Request body for executing a GET method on a blockchain account via POST. This format allows passing arguments in the request body instead of query parameters, which is especially useful for large or complex input data.
       content:
         application/json:
           schema:
@@ -3924,12 +3888,12 @@ components:
           example: 0:10C1073837B93FDAAD594284CE8B8EFF7B9CF25427440EB2FC682762E1471365
         name:
           type: string
-          example: Ton foundation
           description: Display name. Data collected from different sources like moderation lists, dns, collections names and over.
+          example: Ton foundation
         is_scam:
           type: boolean
-          example: true
           description: Is this account was marked as part of scammers activity
+          example: true
         icon:
           type: string
           example: https://ton.org/logo.png
@@ -3945,8 +3909,8 @@ components:
         grams:
           type: integer
           format: int64
-          example: 10000000000
           x-js-format: bigint
+          example: 10000000000
         other:
           type: array
           items:
@@ -3999,8 +3963,8 @@ components:
     ServiceStatus:
       type: object
       required:
-        - indexing_latency
         - rest_online
+        - indexing_latency
         - last_known_masterchain_seqno
       properties:
         rest_online:
@@ -4011,8 +3975,8 @@ components:
           example: 100
         last_known_masterchain_seqno:
           type: integer
-          example: 123456
           format: int32
+          example: 123456
     ReducedBlock:
       type: object
       required:
@@ -4026,16 +3990,15 @@ components:
       properties:
         workchain_id:
           type: integer
-          example: 0
           format: int32
+          example: 0
         shard:
           type: string
-          # x-js-format: bigint ???
           example: "8000000000000000"
         seqno:
           type: integer
-          example: 21734019
           format: int32
+          example: 21734019
         master_ref:
           type: string
           example: (-1,4234234,8000000000000000)
@@ -4050,22 +4013,23 @@ components:
           type: array
           items:
             type: string
-            example: "[ (0,4234235,8000000000000000) ]"
+            example: '[ (0,4234235,8000000000000000) ]'
         parent:
           type: array
           items:
             type: string
-            example: "[ (0,21734018,8000000000000000) ]"
+            example: '[ (0,21734018,8000000000000000) ]'
     BlockchainBlock:
       type: object
       required:
+        - tx_quantity
+        - value_flow
         - workchain_id
         - shard
         - seqno
         - root_hash
         - file_hash
         - global_id
-        - value_flow
         - version
         - after_merge
         - before_split
@@ -4085,7 +4049,6 @@ components:
         - out_msg_descr_length
         - rand_seed
         - created_by
-        - tx_quantity
       properties:
         tx_quantity:
           type: integer
@@ -4094,16 +4057,15 @@ components:
           $ref: '#/components/schemas/BlockValueFlow'
         workchain_id:
           type: integer
-          example: 0
           format: int32
+          example: 0
         shard:
           type: string
-          # x-js-format: bigint ???
           example: "8000000000000000"
         seqno:
           type: integer
-          example: 21734019
           format: int32
+          example: 21734019
         root_hash:
           type: string
           example: 131D0C65055F04E9C19D687B51BC70F952FD9CA6F02C2801D3B89964A779DF85
@@ -4112,12 +4074,12 @@ components:
           example: A6A0BD6608672B11B79538A50B2204E748305C12AA0DED9C16CF0006CE3AF8DB
         global_id:
           type: integer
-          example: -239
           format: int32
+          example: -239
         version:
           type: integer
-          example: 0
           format: int32
+          example: 0
         after_merge:
           type: boolean
           example: true
@@ -4143,33 +4105,33 @@ components:
         start_lt:
           type: integer
           format: int64
-          example: 23814011000000
           x-js-format: bigint
+          example: 23814011000000
         end_lt:
           type: integer
           format: int64
-          example: 23814011000001
           x-js-format: bigint
+          example: 23814011000001
         vert_seqno:
           type: integer
-          example: 0
           format: int32
+          example: 0
         gen_catchain_seqno:
           type: integer
-          example: 0
           format: int32
+          example: 0
         min_ref_mc_seqno:
           type: integer
-          example: 0
           format: int32
+          example: 0
         prev_key_block_seqno:
           type: integer
-          example: 0
           format: int32
+          example: 0
         gen_software_version:
           type: integer
-          example: 0
           format: int32
+          example: 0
         gen_software_capabilities:
           type: integer
           format: int64
@@ -4181,7 +4143,7 @@ components:
           type: array
           items:
             type: string
-            example: [ (-1,4234235,8000000000000000) ]
+            example: ["(-1", 4234235, "8000000000000000)"]
         in_msg_descr_length:
           type: integer
           format: int64
@@ -4234,12 +4196,12 @@ components:
                 $ref: '#/components/schemas/BlockchainBlock'
     AccountStatus:
       type: string
-      example: active
       enum:
         - nonexist
         - uninit
         - active
         - frozen
+      example: active
     StateInit:
       type: object
       required:
@@ -4271,16 +4233,16 @@ components:
       properties:
         msg_type:
           type: string
-          example: int_msg
           enum:
             - int_msg
             - ext_in_msg
             - ext_out_msg
+          example: int_msg
         created_lt:
           type: integer
           format: int64
-          example: 25713146000001
           x-js-format: bigint
+          example: 25713146000001
         ihr_disabled:
           type: boolean
           example: true
@@ -4330,19 +4292,18 @@ components:
           $ref: '#/components/schemas/StateInit'
         hash:
           type: string
-          example: "1219de582369ac80ee1afe12147930f458a54ff1eea612611a8bc6bd31581a6c"
+          example: 1219de582369ac80ee1afe12147930f458a54ff1eea612611a8bc6bd31581a6c
         raw_body:
           type: string
           format: cell
           description: hex-encoded BoC with raw message body
-          example: "B5EE9C7201010101001100001D00048656C6C6F2C20776F726C64218"
+          example: B5EE9C7201010101001100001D00048656C6C6F2C20776F726C64218
         decoded_op_name:
           type: string
-          example: "nft_transfer"
-        decoded_body: { } # Free-form JSON value
+          example: nft_transfer
+        decoded_body: {}
     TransactionType:
       type: string
-      example: TransOrd
       enum:
         - TransOrd
         - TransTickTock
@@ -4351,28 +4312,29 @@ components:
         - TransMergePrepare
         - TransMergeInstall
         - TransStorage
+      example: TransOrd
     AccStatusChange:
       type: string
-      example: acst_unchanged
       enum:
         - acst_unchanged
         - acst_frozen
         - acst_deleted
+      example: acst_unchanged
     ComputeSkipReason:
       type: string
-      example: cskip_no_state
       enum:
         - cskip_no_state
         - cskip_bad_state
         - cskip_no_gas
         - cskip_suspended
+      example: cskip_no_state
     BouncePhaseType:
       type: string
-      example: cskip_no_state
       enum:
         - TrPhaseBounceNegfunds
         - TrPhaseBounceNofunds
         - TrPhaseBounceOk
+      example: TrPhaseBounceNegfunds
     ComputePhase:
       type: object
       required:
@@ -4483,12 +4445,12 @@ components:
         - hash
         - lt
         - account
-        - end_balance
         - success
         - utime
         - orig_status
         - end_status
         - total_fees
+        - end_balance
         - transaction_type
         - state_update_old
         - state_update_new
@@ -4504,8 +4466,8 @@ components:
         lt:
           type: integer
           format: int64
-          example: 25713146000001
           x-js-format: bigint
+          example: 25713146000001
         account:
           $ref: '#/components/schemas/AccountAddress'
         success:
@@ -4573,8 +4535,8 @@ components:
         raw:
           type: string
           format: cell
-          description: "hex encoded boc with raw transaction"
-          example: "b5ee9c72410206010001380003b372cf3b5b8c891e517c9addbda1c0386a09ccacbb0e3faf630b51cfc8152325acb00002ac5795c0e41fdf79135cb7da03cc623b165d614b562a51eeccd8a5e097f405abf6b37f4e73000002ac5629732c1666887ed000144030480102030101a004008272abc8f2971aa4404ac6da1597720f348b2e1247b1ad9f55cbd3b6812f0a5f08b269bb65039fb1f6074d00f794e857f6dfd01131d299df456af10a8a4943d4d165000d0c80608840492001ab48015581f575c3b8c6ab3d6"
+          description: hex encoded boc with raw transaction
+          example: b5ee9c72410206010001380003b372cf3b5b8c891e517c9addbda1c0386a09ccacbb0e3faf630b51cfc8152325acb00002ac5795c0e41fdf79135cb7da03cc623b165d614b562a51eeccd8a5e097f405abf6b37f4e73000002ac5629732c1666887ed000144030480102030101a004008272abc8f2971aa4404ac6da1597720f348b2e1247b1ad9f55cbd3b6812f0a5f08b269bb65039fb1f6074d00f794e857f6dfd01131d299df456af10a8a4943d4d165000d0c80608840492001ab48015581f575c3b8c6ab3d6
     Transactions:
       type: object
       required:
@@ -4784,10 +4746,10 @@ components:
           example: 1000000
         zerostate_root_hash:
           type: string
-          example: "131D0C65055F04E9C19D687B51BC70F952FD9CA6F02C2801D3B89964A779DF85"
+          example: 131D0C65055F04E9C19D687B51BC70F952FD9CA6F02C2801D3B89964A779DF85
         zerostate_file_hash:
           type: string
-          example: "A6A0BD6608672B11B79538A50B2204E748305C12AA0DED9C16CF0006CE3AF8DB"
+          example: A6A0BD6608672B11B79538A50B2204E748305C12AA0DED9C16CF0006CE3AF8DB
         version:
           type: integer
           format: int64
@@ -4842,7 +4804,6 @@ components:
         medium_proportional_mult:
           type: integer
           example: 1000000
-
     SizeLimitsConfig:
       type: object
       required:
@@ -4895,31 +4856,31 @@ components:
         flags:
           type: integer
           format: int
-          example: 0
           x-js-format: bigint
+          example: 0
         use_quic:
           type: boolean
           example: false
         target_rate_ms:
           type: integer
           format: int64
-          example: 1000
           x-js-format: bigint
+          example: 1000
         slots_per_leader_window:
           type: integer
           format: int64
-          example: 1
           x-js-format: bigint
+          example: 1
         first_block_timeout_ms:
           type: integer
           format: int64
-          example: 1000
           x-js-format: bigint
+          example: 1000
         max_leader_window_desync:
           type: integer
           format: int64
-          example: 4
           x-js-format: bigint
+          example: 4
         noncritical_params:
           type: object
           additionalProperties:
@@ -4963,7 +4924,7 @@ components:
                 x-js-format: bigint
               adnl_addr:
                 type: string
-                example: "45061C1D4EC44A937D0318589E13C73D151D1CEF5D3C0E53AFBCF56A6C2FE2BD"
+                example: 45061C1D4EC44A937D0318589E13C73D151D1CEF5D3C0E53AFBCF56A6C2FE2BD
     Oracle:
       type: object
       required:
@@ -5080,8 +5041,8 @@ components:
         stake:
           type: integer
           format: int64
-          example: 123456789
           x-js-format: bigint
+          example: 123456789
         max_factor:
           type: integer
           format: int64
@@ -5089,11 +5050,11 @@ components:
     Validators:
       type: object
       required:
-        - validators
         - elect_at
         - elect_close
         - min_stake
         - total_stake
+        - validators
       properties:
         elect_at:
           type: integer
@@ -5153,8 +5114,8 @@ components:
       required:
         - address
         - balance
-        - status
         - last_transaction_lt
+        - status
         - storage
       properties:
         address:
@@ -5190,7 +5151,7 @@ components:
           type: string
           example: 088b436a846d92281734236967970612f87fbd64a2cd3573107948379e8e4161
         status:
-          '$ref': '#/components/schemas/AccountStatus'
+          $ref: '#/components/schemas/AccountStatus'
         storage:
           $ref: '#/components/schemas/AccountStorageInfo'
         libraries:
@@ -5262,9 +5223,9 @@ components:
           example: 0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf
         type:
           type: string
-          example: "subscription_v1"
+          example: subscription_v1
         status:
-          '$ref': '#/components/schemas/AccountStatus'
+          $ref: '#/components/schemas/AccountStatus'
     Wallets:
       type: object
       required:
@@ -5302,13 +5263,13 @@ components:
       type: object
       required:
         - address
+        - is_wallet
         - balance
         - stats
         - plugins
         - status
         - last_activity
         - get_methods
-        - is_wallet
         - last_lt
       properties:
         address:
@@ -5320,8 +5281,8 @@ components:
         balance:
           type: integer
           format: int64
-          example: 123456789
           x-js-format: bigint
+          example: 123456789
         stats:
           $ref: '#/components/schemas/WalletStats'
         plugins:
@@ -5329,28 +5290,31 @@ components:
           items:
             $ref: '#/components/schemas/WalletPlugin'
         status:
-          '$ref': '#/components/schemas/AccountStatus'
+          $ref: '#/components/schemas/AccountStatus'
         last_activity:
           type: integer
-          description: unix timestamp
           format: int64
+          description: unix timestamp
           example: 1720860269
         name:
           type: string
-          example: "Ton foundation"
+          example: Ton foundation
         icon:
           type: string
-          example: "https://ton.org/logo.png"
+          example: https://ton.org/logo.png
         get_methods:
           type: array
           deprecated: true
           items:
             type: string
-          example: [ 'get_item_data' ]
+          example: ["get_item_data"]
         is_suspended:
           type: boolean
         signature_disabled:
           type: boolean
+        has_pq_keys:
+          type: boolean
+          description: the wallet has published hashes of its post-quantum keys
         interfaces:
           type: array
           items:
@@ -5358,15 +5322,15 @@ components:
         last_lt:
           type: integer
           format: int64
-          example: 25713146000001
           x-js-format: bigint
+          example: 25713146000001
     Account:
       type: object
       required:
         - address
         - balance
-        - status
         - last_activity
+        - status
         - get_methods
         - is_wallet
       properties:
@@ -5377,24 +5341,24 @@ components:
         balance:
           type: integer
           format: int64
-          example: 123456789
           x-js-format: bigint
+          example: 123456789
         extra_balance:
           type: array
           items:
             $ref: '#/components/schemas/ExtraCurrency'
         currencies_balance:
-          description: "{'USD': 1, 'IDR': 1000}"
           type: object
           additionalProperties: true
-          example: { }
+          description: '{''USD'': 1, ''IDR'': 1000}'
+          example: {}
         last_activity:
           type: integer
-          description: unix timestamp
           format: int64
+          description: unix timestamp
           example: 1720860269
         status:
-          '$ref': '#/components/schemas/AccountStatus'
+          $ref: '#/components/schemas/AccountStatus'
         interfaces:
           type: array
           items:
@@ -5402,13 +5366,13 @@ components:
             example: nft_sale
         name:
           type: string
-          example: "Ton foundation"
+          example: Ton foundation
         is_scam:
           type: boolean
           example: true
         icon:
           type: string
-          example: "https://ton.org/logo.png"
+          example: https://ton.org/logo.png
         memo_required:
           type: boolean
           example: true
@@ -5416,7 +5380,7 @@ components:
           type: array
           items:
             type: string
-          example: [ 'get_item_data' ]
+          example: ["get_item_data"]
         is_suspended:
           type: boolean
         is_wallet:
@@ -5433,17 +5397,17 @@ components:
     GaslessConfig:
       type: object
       required:
-        - gas_jettons
         - relay_address
+        - gas_jettons
       properties:
         relay_address:
           type: string
           format: address
-          description: "sending excess to this address decreases the commission of a gasless transfer"
+          description: sending excess to this address decreases the commission of a gasless transfer
           example: 0:dfbd5be8497fdc0c9fcbdfc676864840ddf8ad6423d6d5657d9b0e8270d6c8ac
         gas_jettons:
           type: array
-          description: "list of jettons, any of them can be used to pay for gas"
+          description: list of jettons, any of them can be used to pay for gas
           items:
             type: object
             required:
@@ -5464,17 +5428,15 @@ components:
           example: 0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf
         amount:
           type: string
-          # x-js-format: bigint
-          # example: "1000000" nanocoins or decimal ?
-          description: "Number of nanocoins to send. Decimal string."
+          description: Number of nanocoins to send. Decimal string.
         payload:
           type: string
           format: cell
-          description: "Raw one-cell BoC encoded in hex."
+          description: Raw one-cell BoC encoded in hex.
         stateInit:
           type: string
           format: cell
-          description: "Raw once-cell BoC encoded in hex."
+          description: Raw once-cell BoC encoded in hex.
     GaslessTx:
       type: object
       required:
@@ -5484,16 +5446,16 @@ components:
           type: string
         external:
           type: string
-          description: "Normalized hash of the external message."
+          description: Normalized hash of the external message.
     SignRawParams:
       type: object
       required:
-        - messages
+        - protocol_name
         - relay_address
         - commission
         - from
         - valid_until
-        - protocol_name
+        - messages
       properties:
         protocol_name:
           type: string
@@ -5503,9 +5465,9 @@ components:
           example: 0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf
         commission:
           type: string
+          description: Commission for the transaction. In nanocoins.
           x-js-format: bigint
           example: "1000000"
-          description: "Commission for the transaction. In nanocoins."
         from:
           type: string
           format: address
@@ -5532,13 +5494,13 @@ components:
           example: true
         exit_code:
           type: integer
-          example: 0
           description: tvm exit code
+          example: 0
         stack:
           type: array
           items:
-            $ref: "#/components/schemas/TvmStackRecord"
-        decoded: { } # Free-form JSON value
+            $ref: '#/components/schemas/TvmStackRecord'
+        decoded: {}
     TvmStackRecord:
       type: object
       format: tuple-item
@@ -5547,13 +5509,13 @@ components:
       properties:
         type:
           type: string
-          example: "cell"
           enum:
             - cell
             - num
             - nan
             - "null"
             - tuple
+          example: cell
         cell:
           type: string
           format: cell
@@ -5565,9 +5527,9 @@ components:
           example: ""
         tuple:
           type: array
-          example: [ ]
           items:
             $ref: '#/components/schemas/TvmStackRecord'
+          example: []
     RawBlockchainConfig:
       type: object
       required:
@@ -5576,8 +5538,7 @@ components:
         config:
           type: object
           additionalProperties: true
-          example: { }
-
+          example: {}
     BlockchainConfig:
       type: object
       required:
@@ -5595,23 +5556,23 @@ components:
         "0":
           type: string
           format: address
-          description: "config address"
+          description: config address
         "1":
           type: string
           format: address
-          description: "elector address"
+          description: elector address
         "2":
           type: string
           format: address
-          description: "minter address"
+          description: minter address
         "3":
           type: string
           format: address
-          description: "The address of the transaction fee collector."
+          description: The address of the transaction fee collector.
         "4":
           type: string
           format: address
-          description: "dns root address"
+          description: dns root address
         "5":
           type: object
           required:
@@ -5659,8 +5620,6 @@ components:
                     format: int64
                   amount:
                     type: string
-                    # x-js-format: bigint
-                    # example: "1000000"
         "8":
           type: object
           description: The network version and additional capabilities supported by the validators.
@@ -5800,16 +5759,10 @@ components:
           properties:
             min_stake:
               type: string
-              # x-js-format: bigint
-              # example: "1000000"
             max_stake:
               type: string
-              # x-js-format: bigint
-              # example: "1000000"
             min_total_stake:
               type: string
-              # x-js-format: bigint
-              # example: "1000000"
             max_stake_factor:
               type: integer
               format: int64
@@ -6052,7 +6005,6 @@ components:
                 example: 0:0000000000000000000000000000000000000000000000000000000000000000
             suspended_until:
               type: integer
-
         "45":
           type: object
           description: precompiled contracts
@@ -6136,13 +6088,13 @@ components:
         - success
         - value
         - txTime
-        - bidder
         - txHash
+        - bidder
       properties:
         success:
           type: boolean
-          example: true
           default: false
+          example: true
         value:
           type: integer
           format: int64
@@ -6179,8 +6131,8 @@ components:
         - name
         - symbol
         - decimals
-        - verification
         - image
+        - verification
         - score
       properties:
         address:
@@ -6201,7 +6153,7 @@ components:
           example: https://cache.tonapi.io/images/jetton.jpg
         verification:
           $ref: '#/components/schemas/JettonVerificationType'
-        custom_payload_api_uri: # todo: maybe remove
+        custom_payload_api_uri:
           type: string
         score:
           type: integer
@@ -6216,7 +6168,6 @@ components:
         - token_type
         - defi_provider
       properties:
-        # use type
         token_type:
           $ref: '#/components/schemas/DefiAssetType'
         type:
@@ -6272,14 +6223,12 @@ components:
           type: array
           items:
             type: string
-          example:
-            - custom_payload
-            - non_transferable
+          example: ["custom_payload", "non_transferable"]
         balance_lt:
           type: integer
           format: int64
-          x-js-format: bigint
           description: logical time of the jetton wallet's transaction the balance is as of; absent when unknown, such as for an unclaimed mintless balance
+          x-js-format: bigint
           example: 25713146000001
         lock:
           type: object
@@ -6303,7 +6252,7 @@ components:
         balances:
           type: array
           items:
-            $ref: "#/components/schemas/JettonBalance"
+            $ref: '#/components/schemas/JettonBalance'
     MigrationWallets:
       type: object
       required:
@@ -6312,7 +6261,7 @@ components:
         wallets:
           type: array
           items:
-            $ref: "#/components/schemas/MigrationWalletValue"
+            $ref: '#/components/schemas/MigrationWalletValue'
     MigrationWalletValue:
       type: object
       required:
@@ -6331,11 +6280,11 @@ components:
           format: int64
           description: TON balance in nanotons
         status:
-          $ref: "#/components/schemas/AccountStatus"
+          $ref: '#/components/schemas/AccountStatus'
         jettons:
           type: array
           items:
-            $ref: "#/components/schemas/JettonBalance"
+            $ref: '#/components/schemas/JettonBalance'
         nft_count:
           type: integer
           format: int32
@@ -6356,33 +6305,31 @@ components:
           description: destination wallet TON address
         currency:
           type: string
-          default: USD
           description: fiat currency for the preview values
+          default: USD
           example: USD
         public_key:
           type: string
-          description: >
-            hex-encoded ed25519 public key of the source wallet.
-            If `from` wallet is uninitialized, then public_key is used to infer wallet code
+          description: |
+            hex-encoded ed25519 public key of the source wallet. If `from` wallet is uninitialized, then public_key is used to infer wallet code
           example: 29c1a72938b8f4f1d4e64f1e3f73e4b0e60f9b0c0e0d0e0f0a0b0c0d0e0f0a0b0
         gas_payer:
           type: string
-          enum:
-            - self
-            - battery
-            - gasless
-          default: self
-          description: >
+          description: |
             Who pays the gas:
               - `self` — the source wallet pays, as usual
               - `battery` — asset transfers are sponsored by the Tonkeeper Battery
               - `gasless` — source wallet pays with jetton, in this case `gas_jetton_master` is required too (only from this list: `/v2/gasless/config`)
+          default: self
+          enum:
+            - self
+            - battery
+            - gasless
         gas_jetton_master:
           type: string
           format: address
-          description: >
-            Master address of jetton that should be used to cover transactions fees.
-            Must be supported by /v2/gasless/config and held by the source wallet.
+          description: |
+            Master address of jetton that should be used to cover transactions fees. Must be supported by /v2/gasless/config and held by the source wallet.
     MigrationPrepareResponse:
       type: object
       required:
@@ -6405,14 +6352,8 @@ components:
           type: array
           description: ordered; sign and broadcast in array order, one entry per external message
           items:
-            $ref: "#/components/schemas/MigrationTransaction"
+            $ref: '#/components/schemas/MigrationTransaction'
     MigrationPrepareConflict:
-      description: >
-        The prepared migration together with the reason it cannot be executed as-is. Returned with
-        HTTP 409 and error_code 50000 when the source wallet holds migratable assets but not enough
-        TON to cover the transfer gas: the transactions are the ones the migration would consist of
-        once the source holds `details.required`, so a client can show the full preview next to the
-        shortfall instead of re-requesting prepare after the top-up.
       allOf:
         - $ref: '#/components/schemas/MigrationPrepareResponse'
         - type: object
@@ -6428,6 +6369,8 @@ components:
               description: same extended code as on a plain error response (50000)
             details:
               $ref: '#/components/schemas/InsufficientFunds'
+      description: |
+        The prepared migration together with the reason it cannot be executed as-is. Returned with HTTP 409 and error_code 50000 when the source wallet holds migratable assets but not enough TON to cover the transfer gas: the transactions are the ones the migration would consist of once the source holds `details.required`, so a client can show the full preview next to the shortfall instead of re-requesting prepare after the top-up.
     MigrationTransaction:
       type: object
       required:
@@ -6443,54 +6386,35 @@ components:
           description: wallet seqno baked into the unsigned body
         boc:
           type: string
-          description: >
-            base64 BOC of the unsigned wallet body. The body type is determined by
-            (wallet_version, sponsored): for v3/v4 it is always the external body — sign its
-            hash, prepend the signature, wrap in an external message; for w5 with
-            sponsored=false it is the external body with the signature appended as the
-            trailing 512 bits; for w5 with sponsored=true it is the internal_signed body —
-            sign and wrap it for /v2/gasless/send as in the gasless flow.
+          description: |
+            base64 BOC of the unsigned wallet body. The body type is determined by (wallet_version, sponsored): for v3/v4 it is always the external body — sign its hash, prepend the signature, wrap in an external message; for w5 with sponsored=false it is the external body with the signature appended as the trailing 512 bits; for w5 with sponsored=true it is the internal_signed body — sign and wrap it for /v2/gasless/send as in the gasless flow.
         sponsored:
           type: boolean
+          description: |
+            true — the Battery relay pays gas for this transaction; submit it via /v2/gasless/send. false — self-paid; sign and broadcast via /v2/blockchain/message as usual. The final TON sweep is always self-paid, whatever gas_payer says: the relay does not sponsor a TON-only batch, and gasless has no jetton balance left to bill a commission against.
           default: false
-          description: >
-            true — the Battery relay pays gas for this transaction; submit it via
-            /v2/gasless/send. false — self-paid; sign and broadcast via
-            /v2/blockchain/message as usual. The final TON sweep is always self-paid,
-            whatever gas_payer says: the relay does not sponsor a TON-only batch, and
-            gasless has no jetton balance left to bill a commission against.
         commission:
           type: string
-          description: >
-            gasless only; the relay commission in indivisible gas-jetton units, embedded in
-            the boc as a jetton transfer to the relay. Exact for the first transaction; an
-            estimate for later ones (re-running prepare refreshes it).
+          description: |
+            gasless only; the relay commission in indivisible gas-jetton units, embedded in the boc as a jetton transfer to the relay. Exact for the first transaction; an estimate for later ones (re-running prepare refreshes it).
         state_init:
           type: string
           format: cell-base64
-          description: >
-            base64 BOC of the wallet StateInit (code + data).
-            Present only on the first transaction when the source wallet is not yet initialized
+          description: |
+            base64 BOC of the wallet StateInit (code + data). Present only on the first transaction when the source wallet is not yet initialized
         messages:
           type: array
-          description: >
-            ordered raw internal messages carried by this transaction — the cells the wallet
-            resends. These are what populate the payload/actions.
+          description: |
+            ordered raw internal messages carried by this transaction — the cells the wallet resends. These are what populate the payload/actions.
           items:
-            $ref: "#/components/schemas/MigrationOutMessage"
+            $ref: '#/components/schemas/MigrationOutMessage'
         emulation:
-          $ref: "#/components/schemas/MessageConsequences"
+          $ref: '#/components/schemas/MessageConsequences'
         gas_spent:
           type: integer
           format: int64
-          description: >
-            TON burned as network fees by this transaction, in nanotons — the sum over every
-            transaction in `emulation.trace`. For a transfer batch this is only part of the gas
-            attached to its messages: the transfers name the destination wallet as
-            response_destination, so the unburned remainder arrives there instead of returning to the
-            source. For the final balance sweep it is the fee deducted from the swept amount. When
-            `sponsored` is true these fees are covered by the relay, which charges `commission`
-            instead.
+          description: |
+            TON burned as network fees by this transaction, in nanotons — the sum over every transaction in `emulation.trace`. For a transfer batch this is only part of the gas attached to its messages: the transfers name the destination wallet as response_destination, so the unburned remainder arrives there instead of returning to the source. For the final balance sweep it is the fee deducted from the swept amount. When `sponsored` is true these fees are covered by the relay, which charges `commission` instead.
           example: 4321000
     MigrationOutMessage:
       type: object
@@ -6508,9 +6432,8 @@ components:
           description: send-mode byte (e.g. 3 for a transfer, 128 for the final balance sweep)
     InsufficientFunds:
       type: object
-      description: >
-        Present on an error when a request failed because the source wallet does not
-        hold enough TON to cover the required gas (error_code 50000).
+      description: |
+        Present on an error when a request failed because the source wallet does not hold enough TON to cover the required gas (error_code 50000).
       required:
         - required
         - available
@@ -6527,12 +6450,12 @@ components:
           x-js-format: bigint
     CurrencyType:
       type: string
-      example: jetton
       enum:
         - native
         - extra_currency
         - jetton
         - fiat
+      example: jetton
     VaultDepositInfo:
       type: object
       required:
@@ -6540,7 +6463,7 @@ components:
         - vault
       properties:
         price:
-          $ref: "#/components/schemas/Price"
+          $ref: '#/components/schemas/Price'
         vault:
           type: string
           format: address
@@ -6584,26 +6507,26 @@ components:
       properties:
         resolution:
           type: string
-          example: "100x100"
+          example: 100x100
         url:
           type: string
-          example: "https://site.com/pic1.jpg"
+          example: https://site.com/pic1.jpg
     NftApprovedBy:
       type: array
       items:
         type: string
-        example: getgems
         enum:
           - getgems
           - tonkeeper
+        example: getgems
     TrustType:
       type: string
-      example: whitelist
       enum:
         - whitelist
         - graylist
         - blacklist
         - none
+      example: whitelist
     Sale:
       type: object
       required:
@@ -6657,15 +6580,15 @@ components:
               example: TON Diamonds
             description:
               type: string
-              example: "Best collection in TON network"
+              example: Best collection in TON network
         verified:
           type: boolean
-          description: "Collection master contract confirmed that this item is part of collection"
+          description: Collection master contract confirmed that this item is part of collection
           example: true
         metadata:
           type: object
           additionalProperties: true
-          example: { }
+          example: {}
         sale:
           $ref: '#/components/schemas/Sale'
         previews:
@@ -6762,7 +6685,7 @@ components:
         address:
           type: string
           format: address
-          example: "0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf"
+          example: 0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf
         seqno:
           type: string
         threshold:
@@ -6773,13 +6696,13 @@ components:
           items:
             type: string
             format: address
-            example: "0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf"
+            example: 0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf
         proposers:
           type: array
           items:
             type: string
             format: address
-            example: "0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf"
+            example: 0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf
         orders:
           type: array
           items:
@@ -6802,7 +6725,7 @@ components:
         address:
           type: string
           format: address
-          example: "0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf"
+          example: 0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf
         order_seqno:
           type: string
         threshold:
@@ -6816,7 +6739,7 @@ components:
           items:
             type: string
             format: address
-            example: "0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf"
+            example: 0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf
         approvals_num:
           type: integer
           format: int32
@@ -6833,11 +6756,11 @@ components:
           items:
             type: string
             format: address
-            example: "0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf"
+            example: 0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf
         multisig_address:
           type: string
           format: address
-          example: "0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf"
+          example: 0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf
         changing_parameters:
           type: object
           required:
@@ -6853,7 +6776,7 @@ components:
               items:
                 type: string
                 format: address
-                example: "0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf"
+                example: 0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf
             proposers:
               type: array
               items:
@@ -6867,14 +6790,14 @@ components:
       properties:
         type:
           type: string
-          example: DNS.ton
           enum:
             - DNS.ton
             - DNS.tg
             - GetGems
+          example: DNS.ton
         origin:
           type: string
-          example: "0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf"
+          example: 0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf
     ValueFlow:
       type: object
       required:
@@ -6887,10 +6810,10 @@ components:
         ton:
           type: integer
           format: int64
+          deprecated: true
+          description: this field will gone after Sept. 2026, use gram instead
           x-js-format: bigint
           example: 80
-          deprecated: true
-          description: "this field will gone after Sept. 2026, use gram instead"
         gram:
           type: integer
           format: int64
@@ -6907,9 +6830,9 @@ components:
             type: object
             required:
               - account
+              - jetton
               - qty
               - quantity
-              - jetton
             properties:
               account:
                 $ref: '#/components/schemas/AccountAddress'
@@ -6921,8 +6844,8 @@ components:
                 example: "200"
               quantity:
                 type: integer
-                deprecated: true
                 format: int64
+                deprecated: true
                 x-js-format: bigint
                 example: 10
     Action:
@@ -6935,7 +6858,6 @@ components:
       properties:
         type:
           type: string
-          example: "TonTransfer"
           enum:
             - TonTransfer
             - ExtraCurrencyTransfer
@@ -6969,13 +6891,19 @@ components:
             - BuyXTR
             - DepositXTR
             - WithdrawXTR
+            - LoanRequest
+            - LoanIssue
+            - LoanRepayment
+            - PoolRoundTransition
+            - CreatePqKeys
             - Unknown
+          example: TonTransfer
         status:
           type: string
-          example: "ok"
           enum:
             - ok
             - failed
+          example: ok
         TonTransfer:
           $ref: '#/components/schemas/TonTransferAction'
         ExtraCurrencyTransfer:
@@ -7040,13 +6968,23 @@ components:
           $ref: '#/components/schemas/DepositXTRAction'
         BuyXTR:
           $ref: '#/components/schemas/BuyXTRAction'
+        LoanRequest:
+          $ref: '#/components/schemas/LoanRequestAction'
+        LoanIssue:
+          $ref: '#/components/schemas/LoanIssueAction'
+        LoanRepayment:
+          $ref: '#/components/schemas/LoanRepaymentAction'
+        PoolRoundTransition:
+          $ref: '#/components/schemas/PoolRoundTransitionAction'
+        CreatePqKeys:
+          $ref: '#/components/schemas/CreatePqKeysAction'
         simple_preview:
           $ref: '#/components/schemas/ActionSimplePreview'
         base_transactions:
           type: array
           items:
             type: string
-            description: "transaction hash"
+            description: transaction hash
             example: e8b0e3fee4a26bd2317ac1f9952fcdc87dc08fdb617656b5202416323337372e
     TonTransferAction:
       type: object
@@ -7061,10 +6999,10 @@ components:
           $ref: '#/components/schemas/AccountAddress'
         amount:
           type: integer
-          description: amount in nanograms
           format: int64
-          example: 123456789
+          description: amount in nanograms
           x-js-format: bigint
+          example: 123456789
         comment:
           type: string
           example: "Hi! This is your salary. \nFrom accounting with love."
@@ -7158,8 +7096,8 @@ components:
       properties:
         id:
           type: integer
-          example: 239
           format: int32
+          example: 239
         symbol:
           type: string
           example: FMS
@@ -7183,9 +7121,9 @@ components:
           $ref: '#/components/schemas/AccountAddress'
         amount:
           type: string
+          description: amount in quanta of tokens
           x-js-format: bigint
           example: "1000000000"
-          description: amount in quanta of tokens
         comment:
           type: string
           example: "Hi! This is your salary. \nFrom accounting with love."
@@ -7207,23 +7145,22 @@ components:
           $ref: '#/components/schemas/AccountAddress'
         ton_attached:
           type: integer
-          description: amount in nanograms
           format: int64
-          example: 123456789
-          x-js-format: bigint
           deprecated: true
+          description: amount in nanograms
+          x-js-format: bigint
+          example: 123456789
         gram_attached:
           type: integer
-          description: amount in nanograms
           format: int64
-          example: 123456789
+          description: amount in nanograms
           x-js-format: bigint
+          example: 123456789
         operation:
           type: string
-          example: "NftTransfer or 0x35d95a12"
+          example: NftTransfer or 0x35d95a12
         payload:
           type: string
-          # example ??, maybe cell?
         refund:
           $ref: '#/components/schemas/Refund'
     DomainRenewAction:
@@ -7235,11 +7172,11 @@ components:
       properties:
         domain:
           type: string
-          example: "vasya.ton"
+          example: vasya.ton
         contract_address:
           type: string
           format: address
-          example: "0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf"
+          example: 0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf
         renewer:
           $ref: '#/components/schemas/AccountAddress'
     GasRelayAction:
@@ -7272,9 +7209,9 @@ components:
           $ref: '#/components/schemas/JettonPreview'
         amount:
           type: string
+          description: amount in quanta of tokens
           x-js-format: bigint
           example: "1000000000"
-          description: amount in quanta of tokens
     PurchaseAction:
       type: object
       required:
@@ -7319,6 +7256,24 @@ components:
           type: string
           format: address
           example: 0:10C1073837B93FDAAD594284CE8B8EFF7B9CF25427440EB2FC682762E1471365
+    CreatePqKeysAction:
+      type: object
+      description: a wallet publishing SHA-256 hashes of its ML-DSA-44 and SLH-DSA-SHA2-192s public keys, without changing the key it signs with
+      required:
+        - wallet
+        - ml_dsa_44_hash
+        - slh_dsa_sha2_192s_hash
+      properties:
+        wallet:
+          $ref: '#/components/schemas/AccountAddress'
+        ml_dsa_44_hash:
+          type: string
+          description: SHA-256 hash of the ML-DSA-44 public key, in lowercase hex
+          example: 7d6eb0d31ed1d0f7e1e0d8f9a14393b19d8012839f853b6cca00fa216d273193
+        slh_dsa_sha2_192s_hash:
+          type: string
+          description: SHA-256 hash of the SLH-DSA-SHA2-192s public key, in lowercase hex
+          example: 0c64005c721ef45377a68c08d55ce5f9b0b02b7784685e95cab78c186faf8661
     SetSignatureAllowedAction:
       type: object
       required:
@@ -7350,16 +7305,16 @@ components:
         payload:
           type: string
           description: raw hex encoded payload
-          example: '0234de3e21d21b3ee21f3'
+          example: 0234de3e21d21b3ee21f3
         refund:
           $ref: '#/components/schemas/Refund'
     JettonTransferAction:
       type: object
       required:
-        - amount
-        - jetton
         - senders_wallet
         - recipients_wallet
+        - amount
+        - jetton
       properties:
         sender:
           $ref: '#/components/schemas/AccountAddress'
@@ -7375,9 +7330,9 @@ components:
           example: 0:E93E7D444180608B8520C00DC664383A387356FB6E16FDDF99DBE5E1415A574B
         amount:
           type: string
+          description: amount in quanta of tokens
           x-js-format: bigint
           example: "1000000000"
-          description: amount in quanta of tokens
         comment:
           type: string
           example: "Hi! This is your salary. \nFrom accounting with love."
@@ -7390,11 +7345,11 @@ components:
     FlawedJettonTransferAction:
       type: object
       required:
+        - senders_wallet
+        - recipients_wallet
         - sent_amount
         - received_amount
         - jetton
-        - senders_wallet
-        - recipients_wallet
       properties:
         sender:
           $ref: '#/components/schemas/AccountAddress'
@@ -7410,14 +7365,14 @@ components:
           example: 0:E93E7D444180608B8520C00DC664383A387356FB6E16FDDF99DBE5E1415A574B
         sent_amount:
           type: string
+          description: sent amount in quanta of tokens
           x-js-format: bigint
           example: "1000000000"
-          description: sent amount in quanta of tokens
         received_amount:
           type: string
+          description: actually received amount in quanta of tokens
           x-js-format: bigint
           example: "1000000000"
-          description: actually received amount in quanta of tokens
         comment:
           type: string
           example: "Hi! This is your salary. \nFrom accounting with love."
@@ -7430,10 +7385,10 @@ components:
     JettonBurnAction:
       type: object
       required:
-        - amount
-        - jetton
         - sender
         - senders_wallet
+        - amount
+        - jetton
       properties:
         sender:
           $ref: '#/components/schemas/AccountAddress'
@@ -7447,18 +7402,18 @@ components:
           example: 0:E93E7D444180608B8520C00DC664383A387356FB6E16FDDF99DBE5E1415A574B
         amount:
           type: string
+          description: amount in quanta of tokens
           x-js-format: bigint
           example: "1000000000"
-          description: amount in quanta of tokens
         jetton:
           $ref: '#/components/schemas/JettonPreview'
     JettonMintAction:
       type: object
       required:
-        - amount
-        - jetton
         - recipient
         - recipients_wallet
+        - amount
+        - jetton
       properties:
         recipient:
           $ref: '#/components/schemas/AccountAddress'
@@ -7468,9 +7423,9 @@ components:
           example: 0:E93E7D444180608B8520C00DC664383A387356FB6E16FDDF99DBE5E1415A574B
         amount:
           type: string
+          description: amount in quanta of tokens
           x-js-format: bigint
           example: "1000000000"
-          description: amount in quanta of tokens
         jetton:
           $ref: '#/components/schemas/JettonPreview'
     ContractDeployAction:
@@ -7482,12 +7437,12 @@ components:
         address:
           type: string
           format: address
-          example: "0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf"
+          example: 0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf
         interfaces:
           type: array
           items:
             type: string
-          example: [ "nft_item", "nft_royalty" ]
+          example: ["nft_item", "nft_royalty"]
     SubscriptionAction:
       type: object
       required:
@@ -7503,17 +7458,17 @@ components:
         subscription:
           type: string
           format: address
-          example: "0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf"
+          example: 0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf
         beneficiary:
           $ref: '#/components/schemas/AccountAddress'
         admin:
           $ref: '#/components/schemas/AccountAddress'
         amount:
-          deprecated: true
           type: integer
           format: int64
-          example: 1000000000
+          deprecated: true
           x-js-format: bigint
+          example: 1000000000
         price:
           $ref: '#/components/schemas/Price'
         initial:
@@ -7532,7 +7487,7 @@ components:
         subscription:
           type: string
           format: address
-          example: "0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf"
+          example: 0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf
         beneficiary:
           $ref: '#/components/schemas/AccountAddress'
         admin:
@@ -7540,10 +7495,10 @@ components:
     AuctionBidAction:
       type: object
       required:
+        - auction_type
         - amount
         - bidder
         - auction
-        - auction_type
       properties:
         auction_type:
           type: string
@@ -7561,8 +7516,8 @@ components:
         auction:
           $ref: '#/components/schemas/AccountAddress'
     DepositStakeAction:
-      description: "validator's participation in elections"
       type: object
+      description: validator's participation in elections
       required:
         - amount
         - staker
@@ -7581,11 +7536,11 @@ components:
         implementation:
           $ref: '#/components/schemas/PoolImplementationType'
         stake_meta:
-          description: "If present, should be used instead of amount"
           $ref: '#/components/schemas/Price'
+          description: If present, should be used instead of amount
     WithdrawStakeAction:
-      description: "validator's participation in elections"
       type: object
+      description: validator's participation in elections
       required:
         - amount
         - staker
@@ -7595,8 +7550,8 @@ components:
         amount:
           type: integer
           format: int64
-          example: 1660050553
           x-js-format: bigint
+          example: 1660050553
         staker:
           $ref: '#/components/schemas/AccountAddress'
         pool:
@@ -7604,8 +7559,8 @@ components:
         implementation:
           $ref: '#/components/schemas/PoolImplementationType'
     WithdrawStakeRequestAction:
-      description: "validator's participation in elections"
       type: object
+      description: validator's participation in elections
       required:
         - staker
         - pool
@@ -7614,8 +7569,8 @@ components:
         amount:
           type: integer
           format: int64
-          example: 1660050553
           x-js-format: bigint
+          example: 1660050553
         staker:
           $ref: '#/components/schemas/AccountAddress'
         pool:
@@ -7623,8 +7578,219 @@ components:
         implementation:
           $ref: '#/components/schemas/PoolImplementationType'
         stake_meta:
-          description: "If present, should be used instead of amount"
           $ref: '#/components/schemas/Price'
+          description: If present, should be used instead of amount
+    LoanRequestAction:
+      type: object
+      description: a validator asking a staking pool for a loan to stake in the next validation round
+      required:
+        - borrower
+        - pool
+        - round_since
+        - ton_attached
+        - implementation
+      properties:
+        borrower:
+          $ref: '#/components/schemas/AccountAddress'
+        pool:
+          $ref: '#/components/schemas/AccountAddress'
+        round_since:
+          type: integer
+          format: int64
+          description: start of the validation round the loan is for, as its unix time; 0 if the round is unknown
+          example: 1792102152
+        amount:
+          type: integer
+          format: int64
+          description: loan asked for, in nanograms; absent if too large to represent
+          x-js-format: bigint
+          example: 1660050553
+        min_payment:
+          type: integer
+          format: int64
+          description: least the borrower promises to pay the pool from the round's reward, in nanograms; absent if too large to represent
+          x-js-format: bigint
+          example: 1660050553
+        ton_attached:
+          type: integer
+          format: int64
+          description: 'sent with the request: the borrower''s collateral and the pool''s fees, in nanograms'
+          x-js-format: bigint
+          example: 1660050553
+        implementation:
+          $ref: '#/components/schemas/PoolImplementationType'
+    LoanIssueAction:
+      type: object
+      description: a staking pool lending to a validator, which stakes the loan with the elector
+      required:
+        - borrower
+        - pool
+        - loan
+        - round_since
+        - amount
+        - accrued
+        - collateral
+        - min_payment
+        - implementation
+      properties:
+        borrower:
+          $ref: '#/components/schemas/AccountAddress'
+        pool:
+          $ref: '#/components/schemas/AccountAddress'
+        loan:
+          $ref: '#/components/schemas/AccountAddress'
+          description: contract that holds the loan and stakes it
+        round_since:
+          type: integer
+          format: int64
+          description: start of the validation round the loan is for, as its unix time
+          example: 1792102152
+        amount:
+          type: integer
+          format: int64
+          description: loan granted, in nanograms
+          x-js-format: bigint
+          example: 1660050553
+        accrued:
+          type: integer
+          format: int64
+          description: pool coins added to the loan beyond what was asked for, in nanograms
+          x-js-format: bigint
+          example: 1660050553
+        collateral:
+          type: integer
+          format: int64
+          description: the borrower's own coins staked alongside the loan, in nanograms
+          x-js-format: bigint
+          example: 1660050553
+        min_payment:
+          type: integer
+          format: int64
+          description: least the borrower pays the pool from the round's reward, in nanograms
+          x-js-format: bigint
+          example: 1660050553
+        implementation:
+          $ref: '#/components/schemas/PoolImplementationType'
+    LoanRepaymentAction:
+      type: object
+      description: a loan coming back from the elector and its reward being split
+      required:
+        - borrower
+        - pool
+        - loan
+        - round_since
+        - amount
+        - accrued
+        - recovered
+        - pool_reward
+        - protocol_fee
+        - borrower_payout
+        - burn_amount
+        - implementation
+      properties:
+        borrower:
+          $ref: '#/components/schemas/AccountAddress'
+        pool:
+          $ref: '#/components/schemas/AccountAddress'
+        loan:
+          $ref: '#/components/schemas/AccountAddress'
+        round_since:
+          type: integer
+          format: int64
+          description: start of the validation round the loan is for, as its unix time
+          example: 1792102152
+        amount:
+          type: integer
+          format: int64
+          description: loan that was granted, in nanograms
+          x-js-format: bigint
+          example: 1660050553
+        accrued:
+          type: integer
+          format: int64
+          description: pool coins added to the loan beyond what was asked for, in nanograms
+          x-js-format: bigint
+          example: 1660050553
+        recovered:
+          type: integer
+          format: int64
+          description: 'what came back to the pool: the stake and the reward, less what the loan contract spent to forward it, in nanograms'
+          x-js-format: bigint
+          example: 1660050553
+        pool_reward:
+          type: integer
+          format: int64
+          description: what the pool's stakers earned, in nanograms
+          x-js-format: bigint
+          example: 1660050553
+        protocol_fee:
+          type: integer
+          format: int64
+          description: the pool operator's share of the pool's reward, in nanograms; the operator may also receive what is left over from fees
+          x-js-format: bigint
+          example: 1660050553
+        borrower_payout:
+          type: integer
+          format: int64
+          description: 'returned to the borrower: collateral and the borrower''s reward, in nanograms'
+          x-js-format: bigint
+          example: 1660050553
+        burn_amount:
+          type: integer
+          format: int64
+          description: taken from the borrower's reward to be burned, in nanograms
+          x-js-format: bigint
+          example: 1660050553
+        shortfall:
+          type: integer
+          format: int64
+          description: part of the loan the elector did not return and the collateral could not cover, in nanograms
+          x-js-format: bigint
+          example: 1660050553
+        implementation:
+          $ref: '#/components/schemas/PoolImplementationType'
+    PoolRoundTransition:
+      type: string
+      description: |
+        election: the pool decided which loans to make and staked them with the elector; began: the validation round started; validated: the round's validators finished validating and the stakes are held until the elector releases them; ended: the round's stakes were released and the pool is recovering them; settled: every loan was recovered and the round's deposits and withdrawals were settled
+      enum:
+        - election
+        - began
+        - validated
+        - ended
+        - settled
+    PoolRoundTransitionAction:
+      type: object
+      description: a staking pool moving one of its validation rounds to its next stage
+      required:
+        - pool
+        - round_since
+        - transition
+        - implementation
+      properties:
+        pool:
+          $ref: '#/components/schemas/AccountAddress'
+        round_since:
+          type: integer
+          format: int64
+          description: start of the validation round, as its unix time; 0 if the round is unknown
+          example: 1792102152
+        transition:
+          $ref: '#/components/schemas/PoolRoundTransition'
+        total_staked:
+          type: integer
+          format: int64
+          description: 'settled only: lent out for the round, in nanograms'
+          x-js-format: bigint
+          example: 1660050553
+        total_recovered:
+          type: integer
+          format: int64
+          description: 'settled only: recovered from the round, in nanograms'
+          x-js-format: bigint
+          example: 1660050553
+        implementation:
+          $ref: '#/components/schemas/PoolImplementationType'
     ElectionsRecoverStakeAction:
       type: object
       required:
@@ -7634,8 +7800,8 @@ components:
         amount:
           type: integer
           format: int64
-          example: 1660050553
           x-js-format: bigint
+          example: 1660050553
         staker:
           $ref: '#/components/schemas/AccountAddress'
     ElectionsDepositStakeAction:
@@ -7647,8 +7813,8 @@ components:
         amount:
           type: integer
           format: int64
-          example: 1660050553
           x-js-format: bigint
+          example: 1660050553
         staker:
           $ref: '#/components/schemas/AccountAddress'
     JettonSwapAction:
@@ -7662,7 +7828,7 @@ components:
       properties:
         dex:
           type: string
-          example: "stonfi"
+          example: stonfi
         amount_in:
           type: string
           x-js-format: bigint
@@ -7673,28 +7839,28 @@ components:
           example: "1660050553"
         ton_in:
           type: integer
-          example: 1000000000
           format: int64
-          x-js-format: bigint
           deprecated: true
           description: this field will gone after Sept. 2026, use gram_in instead
+          x-js-format: bigint
+          example: 1000000000
         ton_out:
           type: integer
-          example: 2000000000
           format: int64
-          x-js-format: bigint
           deprecated: true
           description: this field will gone after Sept. 2026, use gram_out instead
+          x-js-format: bigint
+          example: 2000000000
         gram_in:
           type: integer
-          example: 1000000000
           format: int64
           x-js-format: bigint
+          example: 1000000000
         gram_out:
           type: integer
-          example: 2000000000
           format: int64
           x-js-format: bigint
+          example: 2000000000
         user_wallet:
           $ref: '#/components/schemas/AccountAddress'
         router:
@@ -7706,11 +7872,11 @@ components:
     NftPurchaseAction:
       type: object
       required:
+        - auction_type
         - amount
+        - nft
         - seller
         - buyer
-        - auction_type
-        - nft
       properties:
         auction_type:
           type: string
@@ -7776,20 +7942,20 @@ components:
       properties:
         name:
           type: string
-          example: "Gram Transfer"
+          example: Gram Transfer
         description:
           type: string
-          example: "Transferring 5 Gram"
+          example: Transferring 5 Gram
         action_image:
           type: string
           description: a link to an image for this particular action.
         value:
           type: string
-          example: "5 Gram"
+          example: 5 Gram
         fiat_value:
           type: string
           description: the value of this action expressed in the requested fiat currency.
-          example: "4.99 USD"
+          example: 4.99 USD
         value_image:
           type: string
           description: a link to an image that depicts this action's asset.
@@ -7799,16 +7965,13 @@ components:
             $ref: '#/components/schemas/AccountAddress'
     AccountEvent:
       type: object
-      description: >
-        High-level view over a transaction trace caused by a single inbound message.
-        TonAPI analyses the trace, detects known patterns and groups low-level transactions
-        into user-facing actions (Jetton transfer, NFT purchase, etc.). Actions are a
-        best-effort UI abstraction and may change; do not rely on them for protocol-critical logic.
+      description: |
+        High-level view over a transaction trace caused by a single inbound message. TonAPI analyses the trace, detects known patterns and groups low-level transactions into user-facing actions (Jetton transfer, NFT purchase, etc.). Actions are a best-effort UI abstraction and may change; do not rely on them for protocol-critical logic.
       required:
         - event_id
+        - account
         - timestamp
         - actions
-        - account
         - is_scam
         - lt
         - in_progress
@@ -7835,28 +7998,26 @@ components:
         lt:
           type: integer
           format: int64
-          example: 25713146000001
           x-js-format: bigint
+          example: 25713146000001
         in_progress:
           type: boolean
-          example: false
           description: Event trace is not finished yet. Transactions still happening.
+          example: false
         extra:
           type: integer
           format: int64
+          description: |
+            Net Gram change for this account not explained by actions, in nanograms: extra = final_balance - initial_balance - sum(explicit Gram changes from actions). extra < 0 - implicit fee, extra > 0 - refund. For UI display only
           x-js-format: bigint
           example: 3
-          description: >
-            Net Gram change for this account not explained by actions, in nanograms:
-            extra = final_balance - initial_balance - sum(explicit Gram changes from actions).
-            extra < 0 - implicit fee, extra > 0 - refund. For UI display only
         progress:
           type: number
           format: float
-          minimum: 0
-          maximum: 1
-          example: 0.5
           description: Event completion ratio in [0,1]
+          maximum: 1
+          minimum: 0
+          example: 0.5
         ext_msg_hash:
           type: string
           description: Normalized hash of the root external inbound message (hex).
@@ -7901,8 +8062,8 @@ components:
         lt:
           type: integer
           format: int64
-          example: 25713146000001
           x-js-format: bigint
+          example: 25713146000001
         utime:
           type: integer
           format: int64
@@ -7936,7 +8097,7 @@ components:
         decryption_key:
           type: string
           description: hex encoded bytes
-          example: "dead.....beef"
+          example: dead.....beef
     TraceID:
       type: object
       required:
@@ -7994,8 +8155,8 @@ components:
             - cancelled
         period:
           type: integer
-          description: payment period in seconds
           format: int64
+          description: payment period in seconds
           example: 2592000
         subscription_id:
           type: string
@@ -8046,13 +8207,13 @@ components:
         price:
           type: integer
           format: int64
-          example: 1660050553
           x-js-format: bigint
+          example: 1660050553
         bids:
           type: integer
           format: int64
-          example: 1660050553
           x-js-format: bigint
+          example: 1660050553
         date:
           type: integer
           format: int64
@@ -8075,16 +8236,16 @@ components:
       type: object
       required:
         - address
+        - account
         - is_wallet
         - has_method_pubkey
         - has_method_seqno
         - names
-        - account
       properties:
         address:
           type: string
           format: address
-          example: "0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf"
+          example: 0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf
         account:
           $ref: '#/components/schemas/AccountAddress'
         is_wallet:
@@ -8100,7 +8261,7 @@ components:
           type: array
           items:
             type: string
-            example: "name"
+            example: name
     DomainInfo:
       type: object
       required:
@@ -8124,16 +8285,16 @@ components:
         next_resolver:
           type: string
           format: maybe-address
-          example: "0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf"
+          example: 0:da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf
         sites:
           type: array
           items:
             type: string
-            example: "http://12234.ton"
+            example: http://12234.ton
         storage:
           type: string
-          description: "tonstorage bag id"
-          example: "da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf"
+          description: tonstorage bag id
+          example: da6b1b6663a0e4d18cc8574ccd9db5296e367dd9324706f3bbd9eb1cd2caf0bf
         picture:
           $ref: '#/components/schemas/PictureDNS'
     PictureDNS:
@@ -8178,7 +8339,7 @@ components:
         metadata:
           type: object
           additionalProperties: true
-          example: { }
+          example: {}
         previews:
           type: array
           items:
@@ -8225,7 +8386,7 @@ components:
           type: array
           items:
             type: string
-          example: [ "wallet", "tep62_item" ]
+          example: ["wallet", "tep62_item"]
         children:
           type: array
           items:
@@ -8235,9 +8396,8 @@ components:
           example: false
     MessageConsequences:
       type: object
-      description: >
-        Result of emulating a wallet message on the current blockchain state: describes the expected
-        on-chain consequences (trace, high-level AccountEvent, risk) for the signing wallet. For UI display only.
+      description: |
+        Result of emulating a wallet message on the current blockchain state: describes the expected on-chain consequences (trace, high-level AccountEvent, risk) for the signing wallet. For UI display only.
       required:
         - trace
         - risk
@@ -8251,10 +8411,8 @@ components:
           $ref: '#/components/schemas/AccountEvent'
     Risk:
       type: object
-      description: >
-        Conservative upper bound on assets this wallet may lose if the emulated message is sent
-        and the counterparty behaves maliciously. Values may exceed current balances
-        (e.g. already-authorized future receipts). For UI display only.
+      description: |
+        Conservative upper bound on assets this wallet may lose if the emulated message is sent and the counterparty behaves maliciously. Values may exceed current balances (e.g. already-authorized future receipts). For UI display only.
       required:
         - transfer_all_remaining_balance
         - gram
@@ -8263,23 +8421,22 @@ components:
       properties:
         transfer_all_remaining_balance:
           type: boolean
-          description: >
-            True if the message semantics allow sweeping all current and future remaining Gram
-            balance of the wallet (e.g. “send all” / drain patterns).
+          description: |
+            True if the message semantics allow sweeping all current and future remaining Gram balance of the wallet (e.g. “send all” / drain patterns).
           example: true
         ton:
           type: integer
           format: int64
-          x-js-format: bigint
-          example: 500
           deprecated: true
           description: this field will gone after Sept. 2026, use gram instead
+          x-js-format: bigint
+          example: 500
         gram:
           type: integer
           format: int64
+          description: Maximum Gram amount that may leave the wallet in the worst case, in nanogram.
           x-js-format: bigint
           example: 500
-          description: Maximum Gram amount that may leave the wallet in the worst case, in nanogram.
         jettons:
           type: array
           description: Jetton positions that may be debited from the wallet in the worst case.
@@ -8293,9 +8450,8 @@ components:
         total_equivalent:
           type: number
           format: float
-          description: >
-            Estimated equivalent of all assets at risk (Gram, jettons, NFTs) in the selected
-            currency from currencyQuery (e.g. USD). Approximate, best-effort UI value.
+          description: |
+            Estimated equivalent of all assets at risk (Gram, jettons, NFTs) in the selected currency from currencyQuery (e.g. USD). Approximate, best-effort UI value.
     JettonQuantity:
       type: object
       required:
@@ -8321,7 +8477,7 @@ components:
           $ref: '#/components/schemas/AccountAddress'
         destination_wallet_version:
           type: string
-          example: "v3R2"
+          example: v3R2
         ext_in_msg_decoded:
           type: object
           properties:
@@ -8331,7 +8487,6 @@ components:
                 - subwallet_id
                 - valid_until
                 - seqno
-                - op
                 - raw_messages
               properties:
                 subwallet_id:
@@ -8382,8 +8537,8 @@ components:
             wallet_v5:
               type: object
               required:
-                - raw_messages
                 - valid_until
+                - raw_messages
               properties:
                 valid_until:
                   type: integer
@@ -8427,12 +8582,12 @@ components:
               format: cell
             decoded_op_name:
               type: string
-              example: "nft_transfer"
+              example: nft_transfer
             op_code:
               type: string
               x-js-format: bigint
               example: "0xdeadbeaf"
-            decoded_body: { } # Free-form JSON value
+            decoded_body: {}
         mode:
           type: integer
           example: 2
@@ -8470,17 +8625,17 @@ components:
         lt:
           type: integer
           format: int64
-          example: 25713146000001
           x-js-format: bigint
+          example: 25713146000001
         in_progress:
           type: boolean
-          example: false
           description: Event trace is not finished yet. Transactions still happening.
+          example: false
         progress:
           type: number
           format: float
-          minimum: 0
           maximum: 1
+          minimum: 0
           example: 0.5
         last_slice_id:
           type: integer
@@ -8514,8 +8669,8 @@ components:
           example: "9"
         image:
           type: string
-          example: "https://bitcoincash-example.github.io/website/logo.png"
           description: this field currently returns a cached image URL (e.g., "https://cache.tonapi.io/images/jetton.jpg"). In the future, this will be replaced with the original URL from the metadata. The cached image is already available in the `preview` field of `JettonInfo` and will remain there.
+          example: https://bitcoincash-example.github.io/website/logo.png
         description:
           type: string
           example: Wrapped Gram
@@ -8523,20 +8678,20 @@ components:
           type: array
           items:
             type: string
-            example: [ "https://t.me/durov_coin", "https://twitter.com/durov_coin" ]
+            example: ["https://t.me/durov_coin", "https://twitter.com/durov_coin"]
         websites:
           type: array
           items:
             type: string
-            example: [ "https://durov.coin", "ton://durov-coin.ton" ]
+            example: ["https://durov.coin", "ton://durov-coin.ton"]
         catalogs:
           type: array
           items:
             type: string
-            example: [ "https://coinmarketcap.com/currencies/drv/", "https://www.coingecko.com/en/coins/durov" ]
+            example: ["https://coinmarketcap.com/currencies/drv/", "https://www.coingecko.com/en/coins/durov"]
         custom_payload_api_uri:
           type: string
-          example: "https://claim-api.tonapi.io/jettons/TESTMINT"
+          example: https://claim-api.tonapi.io/jettons/TESTMINT
     Jettons:
       type: object
       required:
@@ -8552,9 +8707,9 @@ components:
         - mintable
         - total_supply
         - metadata
+        - preview
         - verification
         - holders_count
-        - preview
       properties:
         mintable:
           type: boolean
@@ -8569,7 +8724,7 @@ components:
           $ref: '#/components/schemas/JettonMetadata'
         preview:
           type: string
-          example: "https://cache.tonapi.io/images/jetton.jpg"
+          example: https://cache.tonapi.io/images/jetton.jpg
         verification:
           $ref: '#/components/schemas/JettonVerificationType'
         holders_count:
@@ -8581,26 +8736,26 @@ components:
         code_hash:
           type: string
           description: base64-encoded hash of jetton master code cell
-          example: 'rOIINk/O5kGub/FI/RARmMN6SY7BLesBSOonmxrz5f4='
+          example: rOIINk/O5kGub/FI/RARmMN6SY7BLesBSOonmxrz5f4=
         data_hash:
           type: string
           description: base64-encoded hash of jetton master data cell
-          example: 'xd7cWaRQdVSysuG+WVJv9KRuRUGxnehLoByEcK5ukOE='
+          example: xd7cWaRQdVSysuG+WVJv9KRuRUGxnehLoByEcK5ukOE=
         last_transaction_lt:
           type: string
-          x-js-format: bigint
           description: last transaction lt of the jetton master account
-          example: '26640202000003'
+          x-js-format: bigint
+          example: "26640202000003"
         name:
           type: string
           nullable: true
           description: DNS name resolving to this address (e.g. admin.ton)
-          example: "admin.ton"
+          example: admin.ton
         interfaces:
           type: array
+          description: Contract interfaces implemented by the account (e.g. multisig_v2, wallet_v3r2)
           items:
             type: string
-          description: Contract interfaces implemented by the account (e.g. multisig_v2, wallet_v3r2)
           example: ["multisig_v2", "wallet_v3r2"]
     JettonHolders:
       type: object
@@ -8625,9 +8780,9 @@ components:
                 $ref: '#/components/schemas/AccountAddress'
               balance:
                 type: string
+                description: balance in the smallest jetton's units
                 x-js-format: bigint
                 example: "168856200518084"
-                description: balance in the smallest jetton's units
         total:
           type: integer
           format: int64
@@ -8635,19 +8790,15 @@ components:
           example: 2000
     JettonTransferPayload:
       type: object
-      required:
-        - payload
       properties:
         custom_payload:
           type: string
-          # format: ???
-          example: "b5ee9c72410212010001b40009460395b521c9251151ae7987e03c544bd275d6cd42c2d157f840beb14d5454b96718000d012205817002020328480101fd7f6a648d4f771d7f0abc1707e4e806b19de1801f65eb8c133a4cfb0c33d847000b22012004052848010147da975b922d89192f4c9b68a640daa6764ec398c93cec025e17f0c1852a711a0009220120061122012007082848010170d9fb0423cbef6c2cf1f3811a2f640daf8c9a326b6f8816c1b993e90d88e2100006220120090a28480101f6df1d75f6b9e45f224b2cb4fc2286d927d47b468b6dbf1fedc4316290ec2ae900042201200b102201200c0f2201200d"
-          description: "hex-encoded BoC"
+          description: hex-encoded BoC
+          example: b5ee9c72410212010001b40009460395b521c9251151ae7987e03c544bd275d6cd42c2d157f840beb14d5454b96718000d012205817002020328480101fd7f6a648d4f771d7f0abc1707e4e806b19de1801f65eb8c133a4cfb0c33d847000b22012004052848010147da975b922d89192f4c9b68a640daa6764ec398c93cec025e17f0c1852a711a0009220120061122012007082848010170d9fb0423cbef6c2cf1f3811a2f640daf8c9a326b6f8816c1b993e90d88e2100006220120090a28480101f6df1d75f6b9e45f224b2cb4fc2286d927d47b468b6dbf1fedc4316290ec2ae900042201200b102201200c0f2201200d
         state_init:
           type: string
-          # format: ???
-          example: "b5ee9c72410212010001b40009460395b521c9251151ae7987e03c544bd275d6cd42c2d157f840beb14d5454b96718000d012205817002020328480101fd7f6a648d4f771d7f0abc1707e4e806b19de1801f65eb8c133a4cfb0c33d847000b22012004052848010147da975b922d89192f4c9b68a640daa6764ec398c93cec025e17f0c1852a711a0009220120061122012007082848010170d9fb0423cbef6c2cf1f3811a2f640daf8c9a326b6f8816c1b993e90d88e2100006220120090a28480101f6df1d75f6b9e45f224b2cb4fc2286d927d47b468b6dbf1fedc4316290ec2ae900042201200b102201200c0f2201200d"
-          description: "hex-encoded BoC"
+          description: hex-encoded BoC
+          example: b5ee9c72410212010001b40009460395b521c9251151ae7987e03c544bd275d6cd42c2d157f840beb14d5454b96718000d012205817002020328480101fd7f6a648d4f771d7f0abc1707e4e806b19de1801f65eb8c133a4cfb0c33d847000b22012004052848010147da975b922d89192f4c9b68a640daa6764ec398c93cec025e17f0c1852a711a0009220120061122012007082848010170d9fb0423cbef6c2cf1f3811a2f640daf8c9a326b6f8816c1b993e90d88e2100006220120090a28480101f6df1d75f6b9e45f224b2cb4fc2286d927d47b468b6dbf1fedc4316290ec2ae900042201200b102201200c0f2201200d
     DefiAssets:
       type: object
       required:
@@ -8678,8 +8829,8 @@ components:
           $ref: '#/components/schemas/DefiAssetType'
         amount:
           type: string
-          x-js-format: bigint
           description: amount in minimal units of the locked asset
+          x-js-format: bigint
           example: "1000000000"
         pool_address:
           type: string
@@ -8756,35 +8907,35 @@ components:
       properties:
         pool:
           type: string
-          example: "EQBI-wGVp_x0VFEjd7m9cEUD3tJ_bnxMSp0Tb9qz757ATEAM"
+          example: EQBI-wGVp_x0VFEjd7m9cEUD3tJ_bnxMSp0Tb9qz757ATEAM
         amount:
           type: integer
           format: int64
-          example: 10050000000000
           x-js-format: bigint
+          example: 10050000000000
         pending_deposit:
           type: integer
           format: int64
-          example: 500000000000
           x-js-format: bigint
+          example: 500000000000
         pending_withdraw:
           type: integer
           format: int64
-          example: 500000000000
           x-js-format: bigint
+          example: 500000000000
         ready_withdraw:
           type: integer
           format: int64
-          example: 500000000000
           x-js-format: bigint
+          example: 500000000000
     PoolInfo:
       type: object
       required:
         - address
+        - name
         - total_amount
         - implementation
         - apy
-        - name
         - min_stake
         - cycle_start
         - cycle_end
@@ -8797,10 +8948,10 @@ components:
         address:
           type: string
           format: address
-          example: "0:48fb0195a7fc7454512377b9bd704503ded27f6e7c4c4a9d136fdab3ef9ec04c"
+          example: 0:48fb0195a7fc7454512377b9bd704503ded27f6e7c4c4a9d136fdab3ef9ec04c
         name:
           type: string
-          example: "Tonkeeper pool"
+          example: Tonkeeper pool
         total_amount:
           type: integer
           format: int64
@@ -8818,43 +8969,43 @@ components:
           example: 5000000000
         cycle_start:
           type: integer
-          description: current nomination cycle beginning timestamp
           format: int64
+          description: current nomination cycle beginning timestamp
           example: 1678223064
         cycle_end:
           type: integer
-          description: current nomination cycle ending timestamp
           format: int64
+          description: current nomination cycle ending timestamp
           example: 1678223064
         verified:
           type: boolean
-          example: true
           description: this pool has verified source code or managed by trusted company
+          example: true
         current_nominators:
           type: integer
-          example: 10
           description: current number of nominators
+          example: 10
         max_nominators:
           type: integer
-          example: 100
           description: maximum number of nominators
+          example: 100
         liquid_jetton_master:
           type: string
           format: address
-          example: "0:4a91d32d0289bda9813ae00ff7640e6c38fdce76e4583dd6afc463b70c7d767c"
-          description: "for liquid staking master account of jetton"
+          description: for liquid staking master account of jetton
+          example: 0:4a91d32d0289bda9813ae00ff7640e6c38fdce76e4583dd6afc463b70c7d767c
         nominators_stake:
           type: integer
           format: int64
+          description: total stake of all nominators
           x-js-format: bigint
           example: 5000000000
-          description: "total stake of all nominators"
         validator_stake:
           type: integer
           format: int64
+          description: stake of validator
           x-js-format: bigint
           example: 5000000000
-          description: "stake of validator"
         cycle_length:
           type: integer
           format: int64
@@ -8871,15 +9022,15 @@ components:
           example: TON Whales
         description:
           type: string
-          example: "Oldest pool with minimal staking amount 50 Gram"
+          example: Oldest pool with minimal staking amount 50 Gram
         url:
           type: string
-          example: "https://tonvalidators.org/"
+          example: https://tonvalidators.org/
         socials:
           type: array
           items:
             type: string
-            example: "https://t.me/tonwhales"
+            example: https://t.me/tonwhales
     StorageProvider:
       type: object
       required:
@@ -8934,10 +9085,10 @@ components:
                 format: address
               name:
                 type: string
-                example: "blah_blah.ton"
+                example: blah_blah.ton
               preview:
                 type: string
-                example: "https://cache.tonapi.io/images/media.jpg"
+                example: https://cache.tonapi.io/images/media.jpg
               trust:
                 $ref: '#/components/schemas/TrustType'
     DnsExpiring:
@@ -8959,21 +9110,18 @@ components:
                 example: 1678275313
               name:
                 type: string
-                example: "blah_blah.ton"
+                example: blah_blah.ton
               dns_item:
                 $ref: '#/components/schemas/NftItem'
     ChartPoints:
       type: array
+      description: "Each inner array is a pair [timestamp, price]:\n  • index 0 — Unix timestamp (int64)  \n  • index 1 — token price (decimal) in the requested currency.\n"
       items:
         type: array
         minItems: 2
         maxItems: 2
         items:
           type: number
-      description: |
-        Each inner array is a pair [timestamp, price]:
-          • index 0 — Unix timestamp (int64)  
-          • index 1 — token price (decimal) in the requested currency.
       example: [[1668436763, 97.21323234]]
     AccountInfoByStateInit:
       type: object
@@ -8983,11 +9131,11 @@ components:
       properties:
         public_key:
           type: string
-          example: "NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE2ODQ3..."
+          example: NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE2ODQ3...
         address:
           type: string
           format: address
-          example: "0:97146a46acc2654y27947f14c4a4b14273e954f78bc017790b41208b0043200b"
+          example: 0:97146a46acc2654y27947f14c4a4b14273e954f78bc017790b41208b0043200b
     Seqno:
       type: object
       required:
@@ -9007,16 +9155,15 @@ components:
       properties:
         workchain:
           type: integer
-          example: 4294967295
           format: int32
+          example: 4294967295
         shard:
           type: string
-          # x-js-format: bigint ??
           example: "800000000000000"
         seqno:
           type: integer
-          example: 30699640
           format: int32
+          example: 30699640
         root_hash:
           type: string
           example: 131D0C65055F04E9C19D687B51BC70F952FD9CA6F02C2801D3B89964A779DF85
@@ -9032,8 +9179,8 @@ components:
       properties:
         workchain:
           type: integer
-          example: 4294967295
           format: int32
+          example: 4294967295
         root_hash:
           type: string
           example: 131D0C65055F04E9C19D687B51BC70F952FD9CA6F02C2801D3B89964A779DF85
@@ -9048,10 +9195,10 @@ components:
       properties:
         encryption_type:
           type: string
-          example: "simple"
+          example: simple
         cipher_text:
           type: string
-          example: "A6A0BD6608672B...CE3AF8DB"
+          example: A6A0BD6608672B...CE3AF8DB
     BlockchainAccountInspect:
       type: object
       required:
@@ -9095,26 +9242,22 @@ components:
           type: object
           additionalProperties:
             type: number
-          example:
-            GRAM: 1.3710752873163712
+          example: {"GRAM": 1.3710752873163712}
         diff_24h:
           type: object
           additionalProperties:
             type: string
-          example:
-            GRAM: "-1.28%"
+          example: {"GRAM": "-1.28%"}
         diff_7d:
           type: object
           additionalProperties:
             type: string
-          example:
-            GRAM: "-2.74%"
+          example: {"GRAM": "-2.74%"}
         diff_30d:
           type: object
           additionalProperties:
             type: string
-          example:
-            GRAM: "-0.56%"
+          example: {"GRAM": "-0.56%"}
     MarketTonRates:
       type: object
       required:
@@ -9124,10 +9267,10 @@ components:
       properties:
         market:
           type: string
-          example: "OKX"
+          example: OKX
         usd_price:
           type: number
-          example: 5.20
+          example: 5.2
         last_date_update:
           type: integer
           format: int64
@@ -9186,7 +9329,7 @@ components:
           format: int64
         method:
           type: string
-          example: "get_something"
+          example: get_something
     NftOperations:
       type: object
       required:
@@ -9199,8 +9342,8 @@ components:
         next_from:
           type: integer
           format: int64
-          example: 25713146000001
           x-js-format: bigint
+          example: 25713146000001
     NftOperation:
       type: object
       required:
@@ -9212,7 +9355,7 @@ components:
       properties:
         operation:
           type: string
-          example: "transfer"
+          example: transfer
         utime:
           type: integer
           format: int64
@@ -9220,8 +9363,8 @@ components:
         lt:
           type: integer
           format: int64
-          example: 25713146000001
           x-js-format: bigint
+          example: 25713146000001
         transaction_hash:
           type: string
           example: "0xdeadbeaf"
@@ -9243,24 +9386,27 @@ components:
         next_from:
           type: integer
           format: int64
-          example: 25713146000001
           x-js-format: bigint
+          example: 25713146000001
     JettonOperation:
       type: object
       required:
         - operation
         - utime
         - lt
-        - jetton
         - transaction_hash
         - amount
+        - jetton
         - trace_id
         - query_id
       properties:
         operation:
           type: string
-          example: "transfer"
-          enum: [ "transfer", "mint", "burn" ]
+          enum:
+            - transfer
+            - mint
+            - burn
+          example: transfer
         utime:
           type: integer
           format: int64
@@ -9268,11 +9414,11 @@ components:
         lt:
           type: integer
           format: int64
-          example: 25713146000001
           x-js-format: bigint
+          example: 25713146000001
         transaction_hash:
           type: string
-          example: "cbf3e3d70ecf6f69643dd430761cd6004de2cacbdbc3029b0abd30ca3cc1c67e"
+          example: cbf3e3d70ecf6f69643dd430761cd6004de2cacbdbc3029b0abd30ca3cc1c67e
         source:
           $ref: '#/components/schemas/AccountAddress'
         destination:
@@ -9288,12 +9434,12 @@ components:
           $ref: '#/components/schemas/JettonPreview'
         trace_id:
           type: string
-          example: "8fa19eec7bd6d00d0d76048cebe31e34082a859410c9fcf7d55ef4ff8f7fcb47"
+          example: 8fa19eec7bd6d00d0d76048cebe31e34082a859410c9fcf7d55ef4ff8f7fcb47
         query_id:
           type: string
-          example: "17286061481122318000"
           x-js-format: bigint
-        payload: { } # free from json
+          example: "17286061481122318000"
+        payload: {}
     ExecGetMethodArgType:
       type: string
       description: |
@@ -9306,13 +9452,13 @@ components:
         - `cell_boc_base64`: Base64-encoded cell BOC (Binary Object Code) (e.g., `te6ccgEBAQEAAgAAAA==`)
         - `slice_boc_hex`: Hex-encoded slice BOC (e.g., `b5ee9c72...`)
       enum:
-        - "nan"
+        - nan
         - "null"
-        - "tinyint"
-        - "int257"
-        - "slice"
-        - "cell_boc_base64"
-        - "slice_boc_hex"
+        - tinyint
+        - int257
+        - slice
+        - cell_boc_base64
+        - slice_boc_hex
       example: int257
     ExecGetMethodArg:
       type: object
@@ -9333,13 +9479,14 @@ components:
       properties:
         name:
           type: string
-          example: "Ethena"
+          example: Ethena
         image:
           type: string
           example: https://cache.tonapi.io/images/jetton.jpg
     BlockInfo:
       type: object
-      required: [seqno, time]
+      required:
+        - seqno
       properties:
         seqno:
           type: integer
@@ -9352,7 +9499,9 @@ components:
           example: 23814011000000
     RoundInfo:
       type: object
-      required: [start, end, start_block, end_block]
+      required:
+        - start_block
+        - end_block
       properties:
         start_utime:
           type: integer
@@ -9390,9 +9539,9 @@ components:
           description: Server-side response time in milliseconds.
           example: 12345
         block:
-          $ref: "#/components/schemas/BlockInfo"
+          $ref: '#/components/schemas/BlockInfo'
         validation_round:
-          $ref: "#/components/schemas/RoundInfo"
+          $ref: '#/components/schemas/RoundInfo'
         election_id:
           type: integer
           format: int64
@@ -9406,35 +9555,37 @@ components:
         next_election_id:
           type: integer
           format: int64
-          description: >
-            Election ID of the round immediately after this one.
-            Omitted when the current round is not yet finished (next round not known).
+          description: |
+            Election ID of the round immediately after this one. Omitted when the current round is not yet finished (next round not known).
           example: 1772658824
         elector_balance:
           type: integer
-          description: amount in nanograms
           format: int64
-          example: 123456789
+          description: amount in nanograms
           x-js-format: bigint
+          example: 123456789
         total_stake:
           type: integer
-          description: amount in nanograms
           format: int64
-          example: 123456789
+          description: amount in nanograms
           x-js-format: bigint
+          example: 123456789
         reward_per_block:
           type: integer
-          description: amount in nanograms
           format: int64
-          example: 123456789
+          description: amount in nanograms
           x-js-format: bigint
+          example: 123456789
         validators:
           type: array
           items:
-            $ref: "#/components/schemas/ValidatorRewardEntry"
+            $ref: '#/components/schemas/ValidatorRewardEntry'
     ValidationRound:
       type: object
-      required: [election_id, start, end, start_block, finished]
+      required:
+        - election_id
+        - start_block
+        - finished
       properties:
         election_id:
           type: integer
@@ -9467,29 +9618,30 @@ components:
         next_election_id:
           type: integer
           format: int64
-          description: >
-            Election ID of the round immediately after this one.
-            Omitted when this round is not yet finished (next round not known).
+          description: |
+            Election ID of the round immediately after this one. Omitted when this round is not yet finished (next round not known).
           example: 1772658824
         total_stake:
           type: integer
-          description: Total stake locked in the round.
           format: int64
-          example: 123456789
+          description: Total stake locked in the round.
           x-js-format: bigint
+          example: 123456789
         bonuses:
           type: integer
-          description: Total rewards the elector pays for the round. Omitted if round hasn't finished.
           format: int64
-          example: 123456789
+          description: Total rewards the elector pays for the round. Omitted if round hasn't finished.
           x-js-format: bigint
+          example: 123456789
         finished:
           type: boolean
           description: Whether the validation round is complete.
           example: true
     ValidationRoundsResponse:
       type: object
-      required: [response_time_ms, rounds]
+      required:
+        - response_time_ms
+        - rounds
       properties:
         response_time_ms:
           type: integer
@@ -9499,15 +9651,20 @@ components:
         rounds:
           type: array
           items:
-            $ref: "#/components/schemas/ValidationRound"
+            $ref: '#/components/schemas/ValidationRound'
     NominatorRewardEntry:
       type: object
-      required: [address, weight, reward, effective_stake, stake]
+      required:
+        - address
+        - weight
+        - reward
+        - effective_stake
+        - stake
       properties:
         address:
           type: string
           description: Nominator's wallet address (bounceable, base64url).
-          example: "EQAqR4RYauq7p3jqKGnD-eSYVDoOCak9g8ZsSNVHI9fevCzB"
+          example: EQAqR4RYauq7p3jqKGnD-eSYVDoOCak9g8ZsSNVHI9fevCzB
         weight:
           type: number
           format: double
@@ -9515,25 +9672,30 @@ components:
           example: 0.15
         reward:
           type: integer
-          description: amount in nanograms
           format: int64
-          example: 123456789
+          description: amount in nanograms
           x-js-format: bigint
+          example: 123456789
         effective_stake:
           type: integer
-          description: amount in nanograms
           format: int64
-          example: 123456789
+          description: amount in nanograms
           x-js-format: bigint
+          example: 123456789
         stake:
           type: integer
-          description: amount in nanograms
           format: int64
-          example: 123456789
+          description: amount in nanograms
           x-js-format: bigint
+          example: 123456789
     ValidatorRewardEntry:
       type: object
-      required: [rank, public_key, effective_stake, weight, reward]
+      required:
+        - rank
+        - public_key
+        - effective_stake
+        - weight
+        - reward
       properties:
         rank:
           type: integer
@@ -9542,13 +9704,13 @@ components:
         public_key:
           type: string
           description: Validator's public key (hex-encoded Ed25519).
-          example: "e33f0e53552f951e0a27c8e5a461a1bd65975af369a2c85a06e51f7fbb8ae667"
+          example: e33f0e53552f951e0a27c8e5a461a1bd65975af369a2c85a06e51f7fbb8ae667
         effective_stake:
           type: integer
-          description: amount in nanograms
           format: int64
-          example: 123456789
+          description: amount in nanograms
           x-js-format: bigint
+          example: 123456789
         weight:
           type: number
           format: double
@@ -9556,14 +9718,14 @@ components:
           example: 0.004648
         reward:
           type: integer
-          description: amount in nanograms
           format: int64
-          example: 123456789
+          description: amount in nanograms
           x-js-format: bigint
+          example: 123456789
         pool:
           type: string
           description: Pool smart contract address (bounceable, base64url).
-          example: "Ef_bmCmMPsrHKOC4hV8foWBs2TEUAggQ1Wfe6EAqjrI3sGNI"
+          example: Ef_bmCmMPsrHKOC4hV8foWBs2TEUAggQ1Wfe6EAqjrI3sGNI
         pool_type:
           type: string
           description: Contract type detected by code hash.
@@ -9578,24 +9740,23 @@ components:
           type: string
         validator_stake:
           type: integer
-          description: amount in nanograms
           format: int64
-          example: 123456789
+          description: amount in nanograms
           x-js-format: bigint
+          example: 123456789
         nominators_stake:
           type: integer
-          description: amount in nanograms
           format: int64
-          example: 123456789
+          description: amount in nanograms
           x-js-format: bigint
+          example: 123456789
         total_stake:
           type: integer
-          description: >
-            Total funds deposited by the pool: effective_stake + credit
-            (leftover balance kept in the elector contract after election).
           format: int64
-          example: 123456789
+          description: |
+            Total funds deposited by the pool: effective_stake + credit (leftover balance kept in the elector contract after election).
           x-js-format: bigint
+          example: 123456789
         validator_reward_share:
           type: number
           format: double
@@ -9607,7 +9768,7 @@ components:
         nominators:
           type: array
           items:
-            $ref: "#/components/schemas/NominatorRewardEntry"
+            $ref: '#/components/schemas/NominatorRewardEntry'
     RoundRewardsResponse:
       type: object
       required:
@@ -9659,25 +9820,27 @@ components:
           description: Last masterchain block of the round.
         total_bonuses:
           type: integer
-          description: amount in nanograms
           format: int64
-          example: 123456789
+          description: amount in nanograms
           x-js-format: bigint
+          example: 123456789
         total_stake:
           type: integer
-          description: amount in nanograms
           format: int64
-          example: 123456789
+          description: amount in nanograms
           x-js-format: bigint
+          example: 123456789
         validators:
           type: array
           items:
-            $ref: "#/components/schemas/ValidatorRewardEntry"
+            $ref: '#/components/schemas/ValidatorRewardEntry'
         error:
           type: string
     RewardsStats:
       type: object
-      required: [apy, total_stake]
+      required:
+        - apy
+        - total_stake
       properties:
         apy:
           type: array
@@ -9695,6 +9858,22 @@ components:
             items:
               type: number
               format: double
+  headers:
+    X-TonAPI-Units:
+      description: >-
+        Pay-as-you-go units the request is billed: the base units of its weight rule plus one
+        unit per whole byte unit of the response body. Sent on authenticated responses with a
+        status below 400 once pay-as-you-go billing is in effect; absent on streamed responses.
+      schema:
+        type: string
+        example: 12; base=10; bytes=70000
+    X-TonAPI-Weight-Rule:
+      description: >-
+        The weight rule and the version of the weights the request is billed with. Sent along
+        with X-TonAPI-Units.
+      schema:
+        type: string
+        example: emulate-trace@v1
   responses:
     Error:
       description: Some error during request processing

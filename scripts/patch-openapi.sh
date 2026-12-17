@@ -3,6 +3,8 @@
 # Re-applies the local patches the upstream TonAPI spec is missing: the bearer
 # security scheme, without which ogen drops oas_security_gen.go and the package
 # stops compiling, and the Action.type value that must match its payload field.
+# It also strips the X-TonAPI-Units and X-TonAPI-Weight-Rule headers from every
+# response, so ogen does not wrap each response type in a *Headers struct.
 #
 # Idempotent. Exits non-zero when a patch can neither be applied nor be found
 # already applied, which means upstream moved something.
@@ -66,6 +68,24 @@ else
 	note 'Action.SetSignatureAllowed: already correct'
 fi
 
+# The pay-as-you-go billing headers every response declares: ogen would wrap each
+# response type in a *Headers struct, breaking every method's signature for two
+# informational strings. The components.headers definitions are kept, unused.
+# The $ref may be single- or double-quoted, upstream has emitted both.
+header_ref='\$ref: *["'"'"']#/components/headers/'
+if grep -Eq "^ +$header_ref" "$spec"; then
+	awk '
+		/^          headers:$/ { pending = $0; kept = 0; next }
+		pending != "" && /^            X-TonAPI-(Units|Weight-Rule):$/ { getline; next }
+		pending != "" && /^            [^ ]/ && !kept { print pending; kept = 1 }
+		pending != "" && !/^            / { pending = "" }
+		{ print }
+	' "$spec" >"$tmp" && mv "$tmp" "$spec"
+	note 'response X-TonAPI-* headers: stripped'
+else
+	note 'response X-TonAPI-* headers: already stripped'
+fi
+
 # Every patch must be observable in the result, whichever branch produced it.
 while IFS= read -r probe; do
 	grep -q "$probe" "$spec" || fail "verification failed: /$probe/ not found in $spec after patching"
@@ -76,5 +96,8 @@ done <<'PROBES'
 ^            - SetSignatureAllowed$
 ^        SetSignatureAllowed:$
 PROBES
+if grep -Eq "^ +$header_ref" "$spec"; then
+	fail "verification failed: responses still reference components.headers in $spec after patching"
+fi
 
 note "$spec is patched"
