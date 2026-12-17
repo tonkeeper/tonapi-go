@@ -1,7 +1,12 @@
 OGEN := go run github.com/ogen-go/ogen/cmd/ogen
 SPEC := api/openapi.yml
+SPEC_URL := https://tonapi.io/v2/openapi.yml
 
-.PHONY: patch-openapi generate-client verify-generated test
+.PHONY: fetch-openapi patch-openapi generate-client verify-generated test
+
+# Replaces the spec with the one tonapi.io serves; run generate-client after.
+fetch-openapi:
+	curl -sSfL -o $(SPEC).tmp $(SPEC_URL) && mv $(SPEC).tmp $(SPEC) || { rm -f $(SPEC).tmp; exit 1; }
 
 patch-openapi:
 	./scripts/patch-openapi.sh $(SPEC)

@@ -2040,6 +2040,36 @@ func (s *Action) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
+		if s.LoanRequest.Set {
+			e.FieldStart("LoanRequest")
+			s.LoanRequest.Encode(e)
+		}
+	}
+	{
+		if s.LoanIssue.Set {
+			e.FieldStart("LoanIssue")
+			s.LoanIssue.Encode(e)
+		}
+	}
+	{
+		if s.LoanRepayment.Set {
+			e.FieldStart("LoanRepayment")
+			s.LoanRepayment.Encode(e)
+		}
+	}
+	{
+		if s.PoolRoundTransition.Set {
+			e.FieldStart("PoolRoundTransition")
+			s.PoolRoundTransition.Encode(e)
+		}
+	}
+	{
+		if s.CreatePqKeys.Set {
+			e.FieldStart("CreatePqKeys")
+			s.CreatePqKeys.Encode(e)
+		}
+	}
+	{
 		e.FieldStart("simple_preview")
 		s.SimplePreview.Encode(e)
 	}
@@ -2053,7 +2083,7 @@ func (s *Action) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfAction = [36]string{
+var jsonFieldsNameOfAction = [41]string{
 	0:  "type",
 	1:  "status",
 	2:  "TonTransfer",
@@ -2088,8 +2118,13 @@ var jsonFieldsNameOfAction = [36]string{
 	31: "WithdrawXTR",
 	32: "DepositXTR",
 	33: "BuyXTR",
-	34: "simple_preview",
-	35: "base_transactions",
+	34: "LoanRequest",
+	35: "LoanIssue",
+	36: "LoanRepayment",
+	37: "PoolRoundTransition",
+	38: "CreatePqKeys",
+	39: "simple_preview",
+	40: "base_transactions",
 }
 
 // Decode decodes Action from json.
@@ -2097,7 +2132,7 @@ func (s *Action) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode Action to nil")
 	}
-	var requiredBitSet [5]uint8
+	var requiredBitSet [6]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
@@ -2441,8 +2476,58 @@ func (s *Action) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"BuyXTR\"")
 			}
+		case "LoanRequest":
+			if err := func() error {
+				s.LoanRequest.Reset()
+				if err := s.LoanRequest.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"LoanRequest\"")
+			}
+		case "LoanIssue":
+			if err := func() error {
+				s.LoanIssue.Reset()
+				if err := s.LoanIssue.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"LoanIssue\"")
+			}
+		case "LoanRepayment":
+			if err := func() error {
+				s.LoanRepayment.Reset()
+				if err := s.LoanRepayment.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"LoanRepayment\"")
+			}
+		case "PoolRoundTransition":
+			if err := func() error {
+				s.PoolRoundTransition.Reset()
+				if err := s.PoolRoundTransition.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"PoolRoundTransition\"")
+			}
+		case "CreatePqKeys":
+			if err := func() error {
+				s.CreatePqKeys.Reset()
+				if err := s.CreatePqKeys.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"CreatePqKeys\"")
+			}
 		case "simple_preview":
-			requiredBitSet[4] |= 1 << 2
+			requiredBitSet[4] |= 1 << 7
 			if err := func() error {
 				if err := s.SimplePreview.Decode(d); err != nil {
 					return err
@@ -2452,7 +2537,7 @@ func (s *Action) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"simple_preview\"")
 			}
 		case "base_transactions":
-			requiredBitSet[4] |= 1 << 3
+			requiredBitSet[5] |= 1 << 0
 			if err := func() error {
 				s.BaseTransactions = make([]string, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
@@ -2480,12 +2565,13 @@ func (s *Action) Decode(d *jx.Decoder) error {
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
-	for i, mask := range [5]uint8{
+	for i, mask := range [6]uint8{
 		0b00000011,
 		0b00000000,
 		0b00000000,
 		0b00000000,
-		0b00001100,
+		0b10000000,
+		0b00000001,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -3057,6 +3143,16 @@ func (s *ActionType) Decode(d *jx.Decoder) error {
 		*s = ActionTypeDepositXTR
 	case ActionTypeWithdrawXTR:
 		*s = ActionTypeWithdrawXTR
+	case ActionTypeLoanRequest:
+		*s = ActionTypeLoanRequest
+	case ActionTypeLoanIssue:
+		*s = ActionTypeLoanIssue
+	case ActionTypeLoanRepayment:
+		*s = ActionTypeLoanRepayment
+	case ActionTypePoolRoundTransition:
+		*s = ActionTypePoolRoundTransition
+	case ActionTypeCreatePqKeys:
+		*s = ActionTypeCreatePqKeys
 	case ActionTypeUnknown:
 		*s = ActionTypeUnknown
 	default:
@@ -12865,6 +12961,134 @@ func (s *ContractDeployAction) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *ContractDeployAction) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *CreatePqKeysAction) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *CreatePqKeysAction) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("wallet")
+		s.Wallet.Encode(e)
+	}
+	{
+		e.FieldStart("ml_dsa_44_hash")
+		e.Str(s.MlDsa44Hash)
+	}
+	{
+		e.FieldStart("slh_dsa_sha2_192s_hash")
+		e.Str(s.SlhDsaSha2192sHash)
+	}
+}
+
+var jsonFieldsNameOfCreatePqKeysAction = [3]string{
+	0: "wallet",
+	1: "ml_dsa_44_hash",
+	2: "slh_dsa_sha2_192s_hash",
+}
+
+// Decode decodes CreatePqKeysAction from json.
+func (s *CreatePqKeysAction) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CreatePqKeysAction to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "wallet":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Wallet.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"wallet\"")
+			}
+		case "ml_dsa_44_hash":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.MlDsa44Hash = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"ml_dsa_44_hash\"")
+			}
+		case "slh_dsa_sha2_192s_hash":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Str()
+				s.SlhDsaSha2192sHash = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"slh_dsa_sha2_192s_hash\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode CreatePqKeysAction")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfCreatePqKeysAction) {
+					name = jsonFieldsNameOfCreatePqKeysAction[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CreatePqKeysAction) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CreatePqKeysAction) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -25220,10 +25444,17 @@ func (s *GetWalletsByPublicKeyBulkReq) encodeFields(e *jx.Encoder) {
 		}
 		e.ArrEnd()
 	}
+	{
+		if s.Proofs.Set {
+			e.FieldStart("proofs")
+			s.Proofs.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfGetWalletsByPublicKeyBulkReq = [1]string{
+var jsonFieldsNameOfGetWalletsByPublicKeyBulkReq = [2]string{
 	0: "public_keys",
+	1: "proofs",
 }
 
 // Decode decodes GetWalletsByPublicKeyBulkReq from json.
@@ -25254,6 +25485,16 @@ func (s *GetWalletsByPublicKeyBulkReq) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"public_keys\"")
+			}
+		case "proofs":
+			if err := func() error {
+				s.Proofs.Reset()
+				if err := s.Proofs.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"proofs\"")
 			}
 		default:
 			return d.Skip()
@@ -25307,6 +25548,62 @@ func (s *GetWalletsByPublicKeyBulkReq) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *GetWalletsByPublicKeyBulkReq) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s GetWalletsByPublicKeyBulkReqProofs) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields implements json.Marshaler.
+func (s GetWalletsByPublicKeyBulkReqProofs) encodeFields(e *jx.Encoder) {
+	for k, elem := range s {
+		e.FieldStart(k)
+
+		e.Str(elem)
+	}
+}
+
+// Decode decodes GetWalletsByPublicKeyBulkReqProofs from json.
+func (s *GetWalletsByPublicKeyBulkReqProofs) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode GetWalletsByPublicKeyBulkReqProofs to nil")
+	}
+	m := s.init()
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		var elem string
+		if err := func() error {
+			v, err := d.Str()
+			elem = string(v)
+			if err != nil {
+				return err
+			}
+			return nil
+		}(); err != nil {
+			return errors.Wrapf(err, "decode field %q", k)
+		}
+		m[string(k)] = elem
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode GetWalletsByPublicKeyBulkReqProofs")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s GetWalletsByPublicKeyBulkReqProofs) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *GetWalletsByPublicKeyBulkReqProofs) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -29505,6 +29802,716 @@ func (s *LiquidityDepositAction) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *LiquidityDepositAction) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *LoanIssueAction) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *LoanIssueAction) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("borrower")
+		s.Borrower.Encode(e)
+	}
+	{
+		e.FieldStart("pool")
+		s.Pool.Encode(e)
+	}
+	{
+		e.FieldStart("loan")
+		s.Loan.Encode(e)
+	}
+	{
+		e.FieldStart("round_since")
+		e.Int64(s.RoundSince)
+	}
+	{
+		e.FieldStart("amount")
+		e.Int64(s.Amount)
+	}
+	{
+		e.FieldStart("accrued")
+		e.Int64(s.Accrued)
+	}
+	{
+		e.FieldStart("collateral")
+		e.Int64(s.Collateral)
+	}
+	{
+		e.FieldStart("min_payment")
+		e.Int64(s.MinPayment)
+	}
+	{
+		e.FieldStart("implementation")
+		s.Implementation.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfLoanIssueAction = [9]string{
+	0: "borrower",
+	1: "pool",
+	2: "loan",
+	3: "round_since",
+	4: "amount",
+	5: "accrued",
+	6: "collateral",
+	7: "min_payment",
+	8: "implementation",
+}
+
+// Decode decodes LoanIssueAction from json.
+func (s *LoanIssueAction) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode LoanIssueAction to nil")
+	}
+	var requiredBitSet [2]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "borrower":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Borrower.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"borrower\"")
+			}
+		case "pool":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Pool.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"pool\"")
+			}
+		case "loan":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.Loan.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"loan\"")
+			}
+		case "round_since":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				v, err := d.Int64()
+				s.RoundSince = int64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"round_since\"")
+			}
+		case "amount":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				v, err := d.Int64()
+				s.Amount = int64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"amount\"")
+			}
+		case "accrued":
+			requiredBitSet[0] |= 1 << 5
+			if err := func() error {
+				v, err := d.Int64()
+				s.Accrued = int64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"accrued\"")
+			}
+		case "collateral":
+			requiredBitSet[0] |= 1 << 6
+			if err := func() error {
+				v, err := d.Int64()
+				s.Collateral = int64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"collateral\"")
+			}
+		case "min_payment":
+			requiredBitSet[0] |= 1 << 7
+			if err := func() error {
+				v, err := d.Int64()
+				s.MinPayment = int64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"min_payment\"")
+			}
+		case "implementation":
+			requiredBitSet[1] |= 1 << 0
+			if err := func() error {
+				if err := s.Implementation.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"implementation\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode LoanIssueAction")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [2]uint8{
+		0b11111111,
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfLoanIssueAction) {
+					name = jsonFieldsNameOfLoanIssueAction[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *LoanIssueAction) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *LoanIssueAction) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *LoanRepaymentAction) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *LoanRepaymentAction) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("borrower")
+		s.Borrower.Encode(e)
+	}
+	{
+		e.FieldStart("pool")
+		s.Pool.Encode(e)
+	}
+	{
+		e.FieldStart("loan")
+		s.Loan.Encode(e)
+	}
+	{
+		e.FieldStart("round_since")
+		e.Int64(s.RoundSince)
+	}
+	{
+		e.FieldStart("amount")
+		e.Int64(s.Amount)
+	}
+	{
+		e.FieldStart("accrued")
+		e.Int64(s.Accrued)
+	}
+	{
+		e.FieldStart("recovered")
+		e.Int64(s.Recovered)
+	}
+	{
+		e.FieldStart("pool_reward")
+		e.Int64(s.PoolReward)
+	}
+	{
+		e.FieldStart("protocol_fee")
+		e.Int64(s.ProtocolFee)
+	}
+	{
+		e.FieldStart("borrower_payout")
+		e.Int64(s.BorrowerPayout)
+	}
+	{
+		e.FieldStart("burn_amount")
+		e.Int64(s.BurnAmount)
+	}
+	{
+		if s.Shortfall.Set {
+			e.FieldStart("shortfall")
+			s.Shortfall.Encode(e)
+		}
+	}
+	{
+		e.FieldStart("implementation")
+		s.Implementation.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfLoanRepaymentAction = [13]string{
+	0:  "borrower",
+	1:  "pool",
+	2:  "loan",
+	3:  "round_since",
+	4:  "amount",
+	5:  "accrued",
+	6:  "recovered",
+	7:  "pool_reward",
+	8:  "protocol_fee",
+	9:  "borrower_payout",
+	10: "burn_amount",
+	11: "shortfall",
+	12: "implementation",
+}
+
+// Decode decodes LoanRepaymentAction from json.
+func (s *LoanRepaymentAction) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode LoanRepaymentAction to nil")
+	}
+	var requiredBitSet [2]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "borrower":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Borrower.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"borrower\"")
+			}
+		case "pool":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Pool.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"pool\"")
+			}
+		case "loan":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.Loan.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"loan\"")
+			}
+		case "round_since":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				v, err := d.Int64()
+				s.RoundSince = int64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"round_since\"")
+			}
+		case "amount":
+			requiredBitSet[0] |= 1 << 4
+			if err := func() error {
+				v, err := d.Int64()
+				s.Amount = int64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"amount\"")
+			}
+		case "accrued":
+			requiredBitSet[0] |= 1 << 5
+			if err := func() error {
+				v, err := d.Int64()
+				s.Accrued = int64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"accrued\"")
+			}
+		case "recovered":
+			requiredBitSet[0] |= 1 << 6
+			if err := func() error {
+				v, err := d.Int64()
+				s.Recovered = int64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"recovered\"")
+			}
+		case "pool_reward":
+			requiredBitSet[0] |= 1 << 7
+			if err := func() error {
+				v, err := d.Int64()
+				s.PoolReward = int64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"pool_reward\"")
+			}
+		case "protocol_fee":
+			requiredBitSet[1] |= 1 << 0
+			if err := func() error {
+				v, err := d.Int64()
+				s.ProtocolFee = int64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"protocol_fee\"")
+			}
+		case "borrower_payout":
+			requiredBitSet[1] |= 1 << 1
+			if err := func() error {
+				v, err := d.Int64()
+				s.BorrowerPayout = int64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"borrower_payout\"")
+			}
+		case "burn_amount":
+			requiredBitSet[1] |= 1 << 2
+			if err := func() error {
+				v, err := d.Int64()
+				s.BurnAmount = int64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"burn_amount\"")
+			}
+		case "shortfall":
+			if err := func() error {
+				s.Shortfall.Reset()
+				if err := s.Shortfall.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"shortfall\"")
+			}
+		case "implementation":
+			requiredBitSet[1] |= 1 << 4
+			if err := func() error {
+				if err := s.Implementation.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"implementation\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode LoanRepaymentAction")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [2]uint8{
+		0b11111111,
+		0b00010111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfLoanRepaymentAction) {
+					name = jsonFieldsNameOfLoanRepaymentAction[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *LoanRepaymentAction) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *LoanRepaymentAction) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *LoanRequestAction) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *LoanRequestAction) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("borrower")
+		s.Borrower.Encode(e)
+	}
+	{
+		e.FieldStart("pool")
+		s.Pool.Encode(e)
+	}
+	{
+		e.FieldStart("round_since")
+		e.Int64(s.RoundSince)
+	}
+	{
+		if s.Amount.Set {
+			e.FieldStart("amount")
+			s.Amount.Encode(e)
+		}
+	}
+	{
+		if s.MinPayment.Set {
+			e.FieldStart("min_payment")
+			s.MinPayment.Encode(e)
+		}
+	}
+	{
+		e.FieldStart("ton_attached")
+		e.Int64(s.TonAttached)
+	}
+	{
+		e.FieldStart("implementation")
+		s.Implementation.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfLoanRequestAction = [7]string{
+	0: "borrower",
+	1: "pool",
+	2: "round_since",
+	3: "amount",
+	4: "min_payment",
+	5: "ton_attached",
+	6: "implementation",
+}
+
+// Decode decodes LoanRequestAction from json.
+func (s *LoanRequestAction) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode LoanRequestAction to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "borrower":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Borrower.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"borrower\"")
+			}
+		case "pool":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Pool.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"pool\"")
+			}
+		case "round_since":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Int64()
+				s.RoundSince = int64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"round_since\"")
+			}
+		case "amount":
+			if err := func() error {
+				s.Amount.Reset()
+				if err := s.Amount.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"amount\"")
+			}
+		case "min_payment":
+			if err := func() error {
+				s.MinPayment.Reset()
+				if err := s.MinPayment.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"min_payment\"")
+			}
+		case "ton_attached":
+			requiredBitSet[0] |= 1 << 5
+			if err := func() error {
+				v, err := d.Int64()
+				s.TonAttached = int64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"ton_attached\"")
+			}
+		case "implementation":
+			requiredBitSet[0] |= 1 << 6
+			if err := func() error {
+				if err := s.Implementation.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"implementation\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode LoanRequestAction")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b01100111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfLoanRequestAction) {
+					name = jsonFieldsNameOfLoanRequestAction[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *LoanRequestAction) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *LoanRequestAction) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -37204,6 +38211,39 @@ func (s *OptContractDeployAction) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
+// Encode encodes CreatePqKeysAction as json.
+func (o OptCreatePqKeysAction) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes CreatePqKeysAction from json.
+func (o *OptCreatePqKeysAction) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptCreatePqKeysAction to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptCreatePqKeysAction) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptCreatePqKeysAction) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes CreditPhase as json.
 func (o OptCreditPhase) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -38165,6 +39205,40 @@ func (s *OptGetWalletsByPublicKeyBulkReq) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
+// Encode encodes GetWalletsByPublicKeyBulkReqProofs as json.
+func (o OptGetWalletsByPublicKeyBulkReqProofs) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes GetWalletsByPublicKeyBulkReqProofs from json.
+func (o *OptGetWalletsByPublicKeyBulkReqProofs) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptGetWalletsByPublicKeyBulkReqProofs to nil")
+	}
+	o.Set = true
+	o.Value = make(GetWalletsByPublicKeyBulkReqProofs)
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptGetWalletsByPublicKeyBulkReqProofs) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptGetWalletsByPublicKeyBulkReqProofs) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes InsufficientFunds as json.
 func (o OptInsufficientFunds) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -38596,6 +39670,105 @@ func (s OptLiquidityDepositAction) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptLiquidityDepositAction) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes LoanIssueAction as json.
+func (o OptLoanIssueAction) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes LoanIssueAction from json.
+func (o *OptLoanIssueAction) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptLoanIssueAction to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptLoanIssueAction) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptLoanIssueAction) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes LoanRepaymentAction as json.
+func (o OptLoanRepaymentAction) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes LoanRepaymentAction from json.
+func (o *OptLoanRepaymentAction) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptLoanRepaymentAction to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptLoanRepaymentAction) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptLoanRepaymentAction) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes LoanRequestAction as json.
+func (o OptLoanRequestAction) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes LoanRequestAction from json.
+func (o *OptLoanRequestAction) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptLoanRequestAction to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptLoanRequestAction) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptLoanRequestAction) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -39162,6 +40335,39 @@ func (s OptPictureDNS) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptPictureDNS) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes PoolRoundTransitionAction as json.
+func (o OptPoolRoundTransitionAction) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes PoolRoundTransitionAction from json.
+func (o *OptPoolRoundTransitionAction) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptPoolRoundTransitionAction to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptPoolRoundTransitionAction) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptPoolRoundTransitionAction) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -41370,6 +42576,227 @@ func (s *PoolInfo) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *PoolInfo) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes PoolRoundTransition as json.
+func (s PoolRoundTransition) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes PoolRoundTransition from json.
+func (s *PoolRoundTransition) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode PoolRoundTransition to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch PoolRoundTransition(v) {
+	case PoolRoundTransitionElection:
+		*s = PoolRoundTransitionElection
+	case PoolRoundTransitionBegan:
+		*s = PoolRoundTransitionBegan
+	case PoolRoundTransitionValidated:
+		*s = PoolRoundTransitionValidated
+	case PoolRoundTransitionEnded:
+		*s = PoolRoundTransitionEnded
+	case PoolRoundTransitionSettled:
+		*s = PoolRoundTransitionSettled
+	default:
+		*s = PoolRoundTransition(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s PoolRoundTransition) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *PoolRoundTransition) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *PoolRoundTransitionAction) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *PoolRoundTransitionAction) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("pool")
+		s.Pool.Encode(e)
+	}
+	{
+		e.FieldStart("round_since")
+		e.Int64(s.RoundSince)
+	}
+	{
+		e.FieldStart("transition")
+		s.Transition.Encode(e)
+	}
+	{
+		if s.TotalStaked.Set {
+			e.FieldStart("total_staked")
+			s.TotalStaked.Encode(e)
+		}
+	}
+	{
+		if s.TotalRecovered.Set {
+			e.FieldStart("total_recovered")
+			s.TotalRecovered.Encode(e)
+		}
+	}
+	{
+		e.FieldStart("implementation")
+		s.Implementation.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfPoolRoundTransitionAction = [6]string{
+	0: "pool",
+	1: "round_since",
+	2: "transition",
+	3: "total_staked",
+	4: "total_recovered",
+	5: "implementation",
+}
+
+// Decode decodes PoolRoundTransitionAction from json.
+func (s *PoolRoundTransitionAction) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode PoolRoundTransitionAction to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "pool":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Pool.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"pool\"")
+			}
+		case "round_since":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Int64()
+				s.RoundSince = int64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"round_since\"")
+			}
+		case "transition":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.Transition.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"transition\"")
+			}
+		case "total_staked":
+			if err := func() error {
+				s.TotalStaked.Reset()
+				if err := s.TotalStaked.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"total_staked\"")
+			}
+		case "total_recovered":
+			if err := func() error {
+				s.TotalRecovered.Reset()
+				if err := s.TotalRecovered.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"total_recovered\"")
+			}
+		case "implementation":
+			requiredBitSet[0] |= 1 << 5
+			if err := func() error {
+				if err := s.Implementation.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"implementation\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode PoolRoundTransitionAction")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00100111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfPoolRoundTransitionAction) {
+					name = jsonFieldsNameOfPoolRoundTransitionAction[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *PoolRoundTransitionAction) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *PoolRoundTransitionAction) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -51242,6 +52669,12 @@ func (s *Wallet) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
+		if s.HasPqKeys.Set {
+			e.FieldStart("has_pq_keys")
+			s.HasPqKeys.Encode(e)
+		}
+	}
+	{
 		if s.Interfaces != nil {
 			e.FieldStart("interfaces")
 			e.ArrStart()
@@ -51257,7 +52690,7 @@ func (s *Wallet) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfWallet = [14]string{
+var jsonFieldsNameOfWallet = [15]string{
 	0:  "address",
 	1:  "is_wallet",
 	2:  "balance",
@@ -51270,8 +52703,9 @@ var jsonFieldsNameOfWallet = [14]string{
 	9:  "get_methods",
 	10: "is_suspended",
 	11: "signature_disabled",
-	12: "interfaces",
-	13: "last_lt",
+	12: "has_pq_keys",
+	13: "interfaces",
+	14: "last_lt",
 }
 
 // Decode decodes Wallet from json.
@@ -51429,6 +52863,16 @@ func (s *Wallet) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"signature_disabled\"")
 			}
+		case "has_pq_keys":
+			if err := func() error {
+				s.HasPqKeys.Reset()
+				if err := s.HasPqKeys.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"has_pq_keys\"")
+			}
 		case "interfaces":
 			if err := func() error {
 				s.Interfaces = make([]string, 0)
@@ -51449,7 +52893,7 @@ func (s *Wallet) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"interfaces\"")
 			}
 		case "last_lt":
-			requiredBitSet[1] |= 1 << 5
+			requiredBitSet[1] |= 1 << 6
 			if err := func() error {
 				v, err := d.Int64()
 				s.LastLt = int64(v)
@@ -51471,7 +52915,7 @@ func (s *Wallet) Decode(d *jx.Decoder) error {
 	var failures []validate.FieldError
 	for i, mask := range [2]uint8{
 		0b01111111,
-		0b00100010,
+		0b01000010,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
