@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/base64"
+	"encoding/hex"
 	"encoding/json"
 	"io"
 	"net/url"
@@ -60,7 +61,20 @@ func (c *Client) GetAccountState(ctx context.Context, accountID tongo.AccountID)
 		shardAccount.Account.Account.Storage.State.AccountActive.StateInit.Code.Exists = len(res.Code.Value) > 0
 		shardAccount.Account.Account.Storage.State.AccountActive.StateInit.Data.Exists = len(res.Data.Value) > 0
 	case "frozen":
-
+		shardAccount.Account.SumType = "Account"
+		shardAccount.Account.Account.Addr = accountID.ToMsgAddress()
+		shardAccount.Account.Account.Storage.Balance.Grams = tlb.Grams(res.Balance)
+		shardAccount.Account.Account.Storage.State.SumType = "AccountFrozen"
+		if res.FrozenHash.Set {
+			hash, err := hex.DecodeString(res.FrozenHash.Value)
+			if err != nil {
+				return tlb.ShardAccount{}, errors.Wrap(err, "invalid frozen_hash")
+			}
+			if len(hash) != 32 {
+				return tlb.ShardAccount{}, errors.Errorf("invalid frozen_hash length: %d", len(hash))
+			}
+			copy(shardAccount.Account.Account.Storage.State.AccountFrozen.StateHash[:], hash)
+		}
 	}
 	return shardAccount, nil
 }
